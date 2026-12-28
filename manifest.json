@@ -1,0 +1,8 @@
+{
+  "name": "AquaMotion",
+  "short_name": "AquaMotion",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A"
+}
