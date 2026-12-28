@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AquaMotion — INSTELLINGEN AFSPRAKEN</title>
+    <style>
+        :root {
+            --navy: #0F172A;
+            --waitlist-navy: #1E3A5F;
+            --orange: #E0593D;
+            --azure: #3DC4E0;
+            --bg-app: #F4F7F9;
+            --white: #FFFFFF;
+            --slate-500: #64748B;
+            --slate-400: #94A3B8;
+            --border-subtle: #E2E8F0;
+            --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            background-color: #E2E8F0;
+            font-family: var(--font-stack);
+            color: var(--navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Mobile App Container */
+        .app-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 100dvh;
+            background-color: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+        }
+
+        /* Header */
+        .app-header {
+            flex: 0 0 54px;
+            background-color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 16px;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 10px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* Section 1 — Top Settings */
+        .settings-section {
+            flex: 0 0 auto;
+            padding: 10px 14px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background-color: var(--bg-app);
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Strictly sized 24x24px outside icon */
+        .setting-icon-out {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            transition: color 0.15s ease;
+        }
+
+        .setting-icon-out.is-selected {
+            color: var(--orange);
+        }
+
+        /* Pure white pill; text & inside icons ALWAYS black (#0F172A) */
+        .setting-pill {
+            flex: 1;
+            height: 40px;
+            background-color: var(--white);
+            border: 1.5px solid var(--navy);
+            border-radius: 9999px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            transition: border-color 0.15s ease, transform 0.1s ease;
+            overflow: hidden;
+        }
+
+        .setting-pill:active {
+            transform: scale(0.985);
+        }
+
+        .setting-pill.is-selected {
+            border: 2px solid var(--orange);
+            color: var(--navy);
+        }
+
+        .setting-pill-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--navy);
+        }
+
+        .mini-tools-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+        }
+
+        .mini-tool-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* Section 2 — Date Strip */
+        .date-section {
+            flex: 0 0 auto;
+            padding: 8px 0 8px;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            background-color: var(--bg-app);
+        }
+
+        .month-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 10px;
+            margin-bottom: 8px;
+        }
+
+        .month-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .month-nav-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .month-nav-btn:active {
+            background-color: rgba(15, 23, 42, 0.08);
+        }
+
+        .month-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .date-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 14px 4px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+            scroll-padding: 14px;
+        }
+
+        .date-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-pill {
+            flex: 0 0 60px;
+            min-width: 60px;
+            height: 82px;
+            background-color: var(--white);
+            border: 1.5px solid var(--navy);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--navy);
+            transition: border-color 0.15s ease, transform 0.1s ease;
+            padding: 4px 2px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .day-pill:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .day-pill.is-selected {
+            border: 2px solid var(--azure);
+        }
+
+        .day-badge {
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--azure);
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        .day-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-500);
+        }
+
+        .day-num {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.05;
+            color: var(--navy);
+        }
+
+        .day-sub {
+            font-size: 9.5px;
+            font-weight: 700;
+            min-height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-500);
+            line-height: 1;
+        }
+
+        .day-done-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+            margin-top: 2px;
+        }
+
+        /* Vertical divider between Past and Today */
+        .date-divider {
+            flex: 0 0 22px;
+            min-width: 22px;
+            height: 82px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            scroll-snap-align: start;
+        }
+
+        .date-divider-line {
+            width: 2px;
+            flex: 1;
+            background-color: var(--azure);
+            border-radius: 9999px;
+        }
+
+        .date-divider-label {
+            font-size: 8px;
+            font-weight: 800;
+            color: var(--azure);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        /* Past Empty Day (no appointment) — faded, non-clickable */
+        .day-pill.is-past-empty {
+            border: 1px solid #E2E8F0;
+            background-color: #F8FAFC;
+            cursor: not-allowed;
+        }
+
+        .day-pill.is-past-empty .day-name,
+        .day-pill.is-past-empty .day-num {
+            color: #94A3B8;
+        }
+
+        /* Closed Day (after Nu-line) — pure white bg, light grey border & numbers, BLACK 'Gesloten' text */
+        .day-pill.is-closed {
+            border: 1.5px solid #CBD5E1;
+            background-color: var(--white);
+            cursor: not-allowed;
+        }
+
+        .day-pill.is-closed .day-name,
+        .day-pill.is-closed .day-num {
+            color: #94A3B8;
+        }
+
+        .day-pill.is-closed .day-sub {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        /* Past Completed Appointment Day (Do 3, Di 8, Do 10) — hatched, light grey border & text, dark GEDAAN pill */
+        .day-pill.is-completed {
+            border: 1.5px solid #CBD5E1;
+            background: repeating-linear-gradient(
+                -45deg,
+                #FFFFFF,
+                #FFFFFF 5px,
+                #F1F5F9 5px,
+                #F1F5F9 10px
+            );
+        }
+
+        .day-pill.is-completed .day-name,
+        .day-pill.is-completed .day-num {
+            color: #94A3B8;
+        }
+
+        .day-pill.is-completed .day-sub {
+            color: #94A3B8;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Waitlist Day (Do 17) — only 'Wachtlijst' text in black */
+        .day-pill.is-waitlist {
+            border: 1.5px dashed var(--slate-400);
+        }
+
+        .day-pill.is-waitlist.is-selected {
+            border: 2px dashed var(--azure);
+        }
+
+        .day-pill.is-waitlist .day-sub {
+            color: var(--navy);
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+
+        /* Day with an active enrolled waitlist slot */
+        .day-pill.is-waitlist-enrolled {
+            border: 2px dashed var(--orange);
+        }
+
+        .day-pill.is-waitlist-enrolled.is-selected {
+            border: 2px dashed var(--azure);
+        }
+
+        .day-pill.is-waitlist-enrolled .day-sub {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 2px;
+        }
+
+        .day-waitlist-tag {
+            font-size: 8.5px;
+            font-weight: 800;
+            color: var(--orange);
+            line-height: 1.05;
+            margin-top: 1px;
+            white-space: nowrap;
+        }
+
+        /* Confirmed Day (Ma 14 or newly booked): Red-Orange border & larger 13px bold time */
+        .day-pill.is-confirmed {
+            border: 2px solid var(--orange);
+        }
+
+        .day-pill.is-confirmed .day-sub {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 2px;
+        }
+
+        /* Confirmed Day when SELECTED: Azure border, Red-Orange text */
+        .day-pill.is-confirmed.is-selected {
+            border: 2px solid var(--azure);
+        }
+
+        .day-pill.is-confirmed.is-selected .day-name,
+        .day-pill.is-confirmed.is-selected .day-num,
+        .day-pill.is-confirmed.is-selected .day-sub {
+            color: var(--orange);
+        }
+
+        /* Section 3 — Dynamic Time Section / Detail View */
+        .times-section {
+            flex: 1;
+            min-height: 0;
+            padding: 10px 14px 6px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .times-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            flex: 0 0 auto;
+            min-height: 22px;
+        }
+
+        .times-header-row.is-editing {
+            justify-content: space-between;
+            padding: 0 2px;
+        }
+
+        .times-heading {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            text-align: center;
+        }
+
+        .times-heading.is-waitlist {
+            color: var(--waitlist-navy);
+        }
+
+        .back-to-detail-link {
+            border: none;
+            background: transparent;
+            color: var(--waitlist-navy);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+            display: none;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .back-to-detail-link.visible {
+            display: inline-flex;
+        }
+
+        .back-to-detail-link:active {
+            background-color: rgba(30, 58, 95, 0.08);
+        }
+
+        /* 3-row visible vertically scrollable grid */
+        .time-scroll-box {
+            flex: 1;
+            min-height: 152px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 2px 2px 6px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .time-pill {
+            height: 46px;
+            background-color: var(--white);
+            border: 1.5px solid var(--navy);
+            border-radius: 9999px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            transition: border-color 0.12s ease, transform 0.08s ease;
+            line-height: 1.1;
+        }
+
+        .time-pill:active {
+            transform: scale(0.96);
+        }
+
+        .time-pill.is-selected {
+            border: 2px solid var(--azure);
+        }
+
+        .time-pill.is-waitlist {
+            border: 1.5px dashed var(--slate-400);
+            color: var(--navy);
+        }
+
+        .time-pill.is-waitlist.is-selected {
+            border: 2px dashed var(--azure);
+        }
+
+        .time-pill.is-enrolled {
+            border: 2px dashed var(--orange);
+            color: var(--orange);
+        }
+
+        .time-pill.is-enrolled.is-pending-remove {
+            border: 1.5px dashed var(--slate-400);
+            color: var(--navy);
+        }
+
+        .time-pill.is-enrolled.is-pending-remove .time-pill-sub {
+            color: var(--slate-500);
+        }
+
+        /* Original booked time while editing: black border + red text; azure border + red text when active */
+        .time-pill.is-confirmed {
+            border: 1.5px solid var(--navy);
+            color: var(--orange);
+        }
+
+        .time-pill.is-confirmed.is-selected {
+            border: 2px solid var(--azure);
+            color: var(--orange);
+        }
+
+        .time-pill-sub {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--slate-500);
+            text-transform: lowercase;
+            margin-top: 1px;
+        }
+
+        .time-pill.is-enrolled .time-pill-sub {
+            color: var(--orange);
+        }
+
+        /* Empty prompt when no day is selected */
+        .empty-prompt {
+            flex: 1;
+            min-height: 152px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1.5px dashed #CBD5E1;
+            border-radius: 18px;
+            background-color: var(--white);
+            color: var(--slate-500);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            padding: 16px;
+        }
+
+        /* Confirmed / Completed Detail Card */
+        .detail-card {
+            background-color: var(--white);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .detail-time-pill {
+            padding: 6px 20px;
+            border-radius: 9999px;
+            border: 2px solid var(--orange);
+            background-color: var(--white);
+            color: var(--orange);
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .detail-time-pill.is-completed {
+            border-color: #CBD5E1;
+            color: var(--slate-500);
+            font-size: 17px;
+        }
+
+        .detail-status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-500);
+            background-color: #F1F5F9;
+            padding: 3px 10px;
+            border-radius: 9999px;
+        }
+
+        .detail-summary-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .summary-item {
+            background-color: var(--bg-app);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .summary-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .summary-value {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .detail-actions {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .detail-btn {
+            height: 42px;
+            border-radius: 9999px;
+            background-color: var(--white);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .detail-btn:active {
+            transform: scale(0.97);
+        }
+
+        .detail-btn.change-btn {
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+        }
+
+        .detail-btn.cancel-btn {
+            border: 1.5px solid var(--orange);
+            color: var(--orange);
+        }
+
+        .detail-btn.rebook-btn {
+            grid-column: 1 / -1;
+            border: 2px solid var(--orange);
+            color: var(--orange);
+        }
+
+        /* Section 4 — Footer & Smart CTA */
+        .app-footer {
+            flex: 0 0 auto;
+            padding: 8px 14px 14px;
+            background-color: var(--bg-app);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .notice-wrap {
+            min-height: 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 2px;
+        }
+
+        .notice-line {
+            font-size: 12.5px;
+            line-height: 1.35;
+            color: var(--waitlist-navy);
+            font-weight: 700;
+        }
+
+        .notice-line.is-waitlist {
+            color: var(--waitlist-navy);
+        }
+
+        .notice-line.is-waitlist {
+            color: var(--waitlist-navy);
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .cta-btn {
+            width: 100%;
+            height: 48px;
+            border-radius: 9999px;
+            border: none;
+            background-color: var(--orange);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+            box-shadow: 0 6px 14px rgba(224, 89, 61, 0.25);
+        }
+
+        .cta-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        .cta-btn.is-waitlist-btn {
+            background-color: var(--waitlist-navy);
+            box-shadow: 0 6px 14px rgba(30, 58, 95, 0.25);
+        }
+
+        .cta-btn:disabled {
+            background-color: #CBD5E1;
+            color: var(--slate-500);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: absolute;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 60;
+            white-space: nowrap;
+            max-width: 92%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Modals / Bottom Sheets */
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.48);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .modal-overlay.center {
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+        }
+
+        .sheet-box {
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 22px 22px 0 0;
+            padding: 18px 16px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+        }
+
+        .modal-box {
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .modal-text {
+            font-size: 13px;
+            line-height: 1.45;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-pill {
+            width: 100%;
+            height: 46px;
+            padding: 0 16px;
+            border-radius: 9999px;
+            background-color: var(--white);
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .option-pill.is-selected {
+            border: 2px solid var(--orange);
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .modal-btn {
+            height: 42px;
+            border-radius: 9999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .modal-btn.keep-btn {
+            background-color: var(--white);
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+        }
+
+        .modal-btn.confirm-btn {
+            background-color: var(--orange);
+            border: none;
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <main class="app-frame" aria-label="AquaMotion Instellingen Afspraken">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <button type="button" class="back-btn" aria-label="Terug" onclick="showToast('Terug naar Dashboard')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <h1 class="header-title">INSTELLINGEN AFSPRAKEN</h1>
+        </header>
+
+        <!-- SECTION 1: TOP SETTINGS -->
+        <section class="settings-section" aria-label="Afspraakinstellingen">
+            <!-- Row 1: Location -->
+            <div class="setting-row">
+                <span id="icon-location" class="setting-icon-out" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </span>
+                <button type="button" id="pill-location" class="setting-pill" onclick="openSelector('location')">
+                    <span id="label-location" class="setting-pill-text">Kies locatie</span>
+                </button>
+            </div>
+
+            <!-- Row 2: Program -->
+            <div class="setting-row">
+                <span id="icon-program" class="setting-icon-out is-selected" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="13" cy="5" r="2"/>
+                        <path d="M9 20l3-6 2 3 4-1"/>
+                        <path d="M6 12l4-2 4 2 3-3"/>
+                    </svg>
+                </span>
+                <button type="button" id="pill-program" class="setting-pill is-selected" onclick="openSelector('program')">
+                    <span id="label-program" class="setting-pill-text">Krachttraining</span>
+                </button>
+            </div>
+
+            <!-- Row 3: Tools -->
+            <div class="setting-row">
+                <span id="icon-tools" class="setting-icon-out is-selected" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6.5 6.5l11 11"/>
+                        <path d="M21 21l-1-1"/>
+                        <path d="M3 3l1 1"/>
+                        <path d="M18 22l4-4"/>
+                        <path d="M2 6l4-4"/>
+                        <path d="M3 10l7-7"/>
+                        <path d="M14 21l7-7"/>
+                    </svg>
+                </span>
+                <button type="button" id="pill-tools" class="setting-pill is-selected" onclick="openSelector('tools')">
+                    <span id="label-tools" class="mini-tools-group"></span>
+                </button>
+            </div>
+
+            <!-- Row 4: Partners -->
+            <div class="setting-row">
+                <span id="icon-partners" class="setting-icon-out is-selected" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </span>
+                <button type="button" id="pill-partners" class="setting-pill is-selected" onclick="openSelector('partners')">
+                    <span id="label-partners" class="setting-pill-text">3 pers: Mezelf, KJ, PG</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DATE STRIP -->
+        <section class="date-section" aria-label="Datumkiezer">
+            <div class="month-header">
+                <div class="month-nav-group">
+                    <button type="button" class="month-nav-btn" aria-label="Scroll terug" onclick="scrollDateStrip(-180)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <span class="month-label">December 2026</span>
+                    <button type="button" class="month-nav-btn" aria-label="Scroll vooruit" onclick="scrollDateStrip(180)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="date-strip" class="date-strip"></div>
+        </section>
+
+        <!-- SECTION 3: TIME SECTION / DETAIL VIEW -->
+        <section class="times-section" aria-label="Tijdsloten en afspraakdetails">
+            <div id="times-header-row" class="times-header-row">
+                <h2 id="times-heading" class="times-heading">Jouw bevestigde afspraak</h2>
+                <button type="button" id="back-to-detail-btn" class="back-to-detail-link" onclick="cancelEditingConfirmed()">← Terug</button>
+            </div>
+
+            <div id="time-scroll-box" class="time-scroll-box" style="display: none;">
+                <div id="time-grid" class="time-grid"></div>
+            </div>
+
+            <div id="empty-prompt" class="empty-prompt" style="display: none;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>Selecteer een dag om tijden te bekijken</span>
+            </div>
+
+            <div id="detail-card" class="detail-card" style="display: none;"></div>
+        </section>
+
+        <!-- SECTION 4: FOOTER & SMART CTA -->
+        <footer class="app-footer">
+            <div id="notice-wrap" class="notice-wrap"></div>
+            <button type="button" id="cta-btn" class="cta-btn" onclick="handleCtaClick()">Afspraak bevestigen</button>
+        </footer>
+
+        <!-- CANCEL CONFIRMATION MODAL -->
+        <div id="cancel-modal" class="modal-overlay center" role="dialog" aria-modal="true" onclick="if(event.target === this) closeCancelModal()">
+            <div class="modal-box">
+                <h3 class="modal-title">Afspraak annuleren?</h3>
+                <p id="cancel-modal-text" class="modal-text"></p>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn keep-btn" onclick="closeCancelModal()">Behouden</button>
+                    <button type="button" class="modal-btn confirm-btn" onclick="confirmCancellation()">Ja, annuleer</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const TIME_SLOTS = [];
+        for (let h = 9; h <= 20; h++) {
+            const hh = String(h).padStart(2, '0');
+            if (h < 20) {
+                TIME_SLOTS.push(`${hh}:00`, `${hh}:20`, `${hh}:40`);
+            } else {
+                TIME_SLOTS.push(`${hh}:00`);
+            }
+        }
+
+        const TODAY_ID = '2026-12-14';
+
+        const DAYS = [
+            {
+                id: '2026-12-03', name: 'Do', num: '3', status: 'completed', confirmedTime: '09:40', waitlistSlots: [],
+                details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' }
+            },
+            {
+                id: '2026-12-08', name: 'Di', num: '8', status: 'completed', confirmedTime: '10:20', waitlistSlots: [],
+                details: { location: 'Kapermolen', program: 'Krachttraining', tools: ['Dumbell Small'], partners: '2 pers: Mezelf, KJ' }
+            },
+            {
+                id: '2026-12-10', name: 'Do', num: '10', status: 'completed', confirmedTime: '14:00', waitlistSlots: [],
+                details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' }
+            },
+            { id: '2026-12-14', name: 'Ma', num: '14', status: 'confirmed', confirmedTime: '10:20', waitlistSlots: [] },
+            { id: '2026-12-15', name: 'Di', num: '15', status: 'open', confirmedTime: null, waitlistSlots: ['10:40', '11:20', '12:00'] },
+            { id: '2026-12-16', name: 'Wo', num: '16', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '10:00', '11:00'] },
+            { id: '2026-12-17', name: 'Do', num: '17', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
+            { id: '2026-12-18', name: 'Vr', num: '18', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-20', name: 'Zo', num: '20', status: 'closed', confirmedTime: null, waitlistSlots: [] }
+        ];
+
+        const OPTIONS = {
+            location: ['AquaMotion', 'Kapermolen', 'Sportin Genk'],
+            program: ['Fitness', 'Krachttraining', 'Zwangerschap'],
+            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
+            partners: ['1 pers: Alleen (Mezelf)', '2 pers: Mezelf, KJ', '3 pers: Mezelf, KJ, PG']
+        };
+
+        const state = {
+            location: null,
+            program: 'Krachttraining',
+            tools: ['Dumbell Small', 'HR Sensor'],
+            partners: '3 pers: Mezelf, KJ, PG',
+            selectedDayId: TODAY_ID,
+            selectedTime: '10:20',
+            selectedWaitlistTimes: [],
+            pendingRemoveWaitlistTimes: [],
+            isEditingConfirmed: false,
+            enrolledWaitlist: {} // { dayId: ['10:40', ...] }
+        };
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('visible');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
+        }
+
+        function getDay(id) {
+            return DAYS.find(d => d.id === id);
+        }
+
+        function isWaitlistSlot(day, slot) {
+            return day.status === 'waitlist' || day.waitlistSlots.includes(slot);
+        }
+
+        function isEnrolledWaitlist(dayId, slot) {
+            return Array.isArray(state.enrolledWaitlist[dayId]) && state.enrolledWaitlist[dayId].includes(slot);
+        }
+
+        function scrollDateStrip(delta) {
+            const strip = document.getElementById('date-strip');
+            strip.scrollBy({ left: delta, behavior: 'smooth' });
+        }
+
+        function scrollToDay(dayId, align = 'start') {
+            const el = document.querySelector(`[data-day-id="${dayId}"]`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', inline: align, block: 'nearest' });
+            }
+        }
+
+        /* Render Section 1 — Top Settings */
+        function renderSettings() {
+            const hasLoc = Boolean(state.location);
+            document.getElementById('icon-location').classList.toggle('is-selected', hasLoc);
+            document.getElementById('pill-location').classList.toggle('is-selected', hasLoc);
+            document.getElementById('label-location').textContent = state.location || 'Kies locatie';
+
+            const hasProg = Boolean(state.program);
+            document.getElementById('icon-program').classList.toggle('is-selected', hasProg);
+            document.getElementById('pill-program').classList.toggle('is-selected', hasProg);
+            document.getElementById('label-program').textContent = state.program || 'Kies programma';
+
+            const hasTools = state.tools.length > 0;
+            document.getElementById('icon-tools').classList.toggle('is-selected', hasTools);
+            document.getElementById('pill-tools').classList.toggle('is-selected', hasTools);
+            const toolsEl = document.getElementById('label-tools');
+            if (!hasTools) {
+                toolsEl.innerHTML = '<span class="setting-pill-text">Geen tools</span>';
+            } else {
+                const items = [];
+                if (state.tools.includes('Belt')) {
+                    items.push(`<span class="mini-tool-item">Belt</span>`);
+                }
+                if (state.tools.includes('Dumbell Small')) {
+                    items.push(`<span class="mini-tool-item" title="Dumbell Small">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 6.5l11 11"/><path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/>
+                        </svg>
+                    </span>`);
+                }
+                if (state.tools.includes('HR Sensor')) {
+                    items.push(`<span class="mini-tool-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            <path d="M3.5 12h4l1.5-3 2 6 1.5-3h4"/>
+                        </svg>
+                        <span>Sensor</span>
+                    </span>`);
+                }
+                toolsEl.innerHTML = items.join('');
+            }
+
+            const hasPartners = Boolean(state.partners);
+            document.getElementById('icon-partners').classList.toggle('is-selected', hasPartners);
+            document.getElementById('pill-partners').classList.toggle('is-selected', hasPartners);
+            document.getElementById('label-partners').textContent = state.partners || 'Alleen (Mezelf)';
+        }
+
+        /* Selector placeholder (popup temporarily disabled) */
+        function openSelector(type) {
+            const labels = {
+                location: 'Locatiescherm',
+                program: 'Trainingsprogrammascherm',
+                tools: 'Trainingstoolsscherm',
+                partners: 'Trainingspartnersscherm'
+            };
+            showToast(`${labels[type] || 'Keuzescherm'} wordt later uitgewerkt`);
+        }
+
+        /* Render Section 2 — Date Strip */
+        function renderDays() {
+            const strip = document.getElementById('date-strip');
+
+            strip.innerHTML = DAYS.map(day => {
+                const isSelected = state.selectedDayId === day.id;
+                const isToday = day.id === TODAY_ID;
+                const classes = ['day-pill'];
+                let topBadge = isToday ? '<span class="day-badge">Vandaag</span>' : '';
+                let subText = '';
+                let doneTag = '';
+                let waitlistTag = '';
+                const isDisabled = day.status === 'closed' || day.status === 'past-empty';
+                const waitlistedForDay = state.enrolledWaitlist[day.id] || [];
+
+                if (day.status === 'closed') {
+                    classes.push('is-closed');
+                    subText = 'Gesloten';
+                } else if (day.status === 'past-empty') {
+                    classes.push('is-past-empty');
+                    subText = '—';
+                } else if (day.status === 'completed') {
+                    classes.push('is-completed');
+                    subText = `✓ ${day.confirmedTime}`;
+                    doneTag = '<span class="day-done-tag">Gedaan</span>';
+                } else if (day.status === 'confirmed') {
+                    classes.push('is-confirmed');
+                    subText = day.confirmedTime;
+                } else if (day.status === 'waitlist') {
+                    classes.push('is-waitlist');
+                    if (waitlistedForDay.length > 0) {
+                        classes.push('is-waitlist-enrolled');
+                        subText = waitlistedForDay.length === 1 ? waitlistedForDay[0] : `${waitlistedForDay.length} uren`;
+                        waitlistTag = '<span class="day-waitlist-tag">Wachtend</span>';
+                    } else {
+                        subText = 'Wachtlijst';
+                    }
+                } else if (waitlistedForDay.length > 0) {
+                    classes.push('is-waitlist-enrolled');
+                    subText = waitlistedForDay.length === 1 ? waitlistedForDay[0] : `${waitlistedForDay.length} uren`;
+                    waitlistTag = '<span class="day-waitlist-tag">Wachtend</span>';
+                }
+
+                if (isSelected) classes.push('is-selected');
+
+                const dividerHtml = isToday
+                    ? `<div class="date-divider" aria-hidden="true">
+                            <span class="date-divider-line"></span>
+                            <span class="date-divider-label">Nu</span>
+                            <span class="date-divider-line"></span>
+                       </div>`
+                    : '';
+
+                return `${dividerHtml}<button type="button" data-day-id="${day.id}" class="${classes.join(' ')}" ${isDisabled ? 'disabled' : ''} onclick="selectDay('${day.id}')">
+                    ${topBadge}
+                    <span class="day-name">${day.name}</span>
+                    <span class="day-num">${day.num}</span>
+                    <span class="day-sub">${subText}</span>
+                    ${doneTag}
+                    ${waitlistTag}
+                </button>`;
+            }).join('');
+        }
+
+        function selectDay(dayId) {
+            const day = getDay(dayId);
+            if (!day || day.status === 'closed' || day.status === 'past-empty') return;
+
+            if (state.selectedDayId === dayId) {
+                state.selectedDayId = null;
+                state.selectedTime = null;
+                state.selectedWaitlistTimes = [];
+                state.pendingRemoveWaitlistTimes = [];
+                state.isEditingConfirmed = false;
+                renderAll();
+                return;
+            }
+
+            state.selectedDayId = dayId;
+            state.isEditingConfirmed = false;
+            state.selectedWaitlistTimes = [];
+            state.pendingRemoveWaitlistTimes = [];
+            state.selectedTime = (day.status === 'confirmed' || day.status === 'completed') ? day.confirmedTime : null;
+            document.getElementById('time-scroll-box').scrollTop = 0;
+            renderAll();
+        }
+
+        function rebookCompletedSession(dayId) {
+            const day = getDay(dayId);
+            if (!day || day.status !== 'completed' || !day.details) return;
+
+            state.location = day.details.location;
+            state.program = day.details.program;
+            state.tools = [...day.details.tools];
+            state.partners = day.details.partners;
+
+            state.selectedDayId = '2026-12-15';
+            state.selectedTime = null;
+            state.isEditingConfirmed = false;
+
+            renderAll();
+            setTimeout(() => scrollToDay(TODAY_ID, 'start'), 60);
+            showToast('Instellingen overgenomen — kies een uur op Di 15');
+        }
+
+        function selectTime(slot) {
+            const day = getDay(state.selectedDayId);
+            if (!day) return;
+
+            const isWl = isWaitlistSlot(day, slot);
+            const isEnrolled = isEnrolledWaitlist(day.id, slot);
+
+            if (isEnrolled && !(day.status === 'confirmed' && state.isEditingConfirmed)) {
+                state.selectedTime = null;
+                if (state.pendingRemoveWaitlistTimes.includes(slot)) {
+                    state.pendingRemoveWaitlistTimes = state.pendingRemoveWaitlistTimes.filter(t => t !== slot);
+                } else {
+                    state.pendingRemoveWaitlistTimes.push(slot);
+                }
+                renderTimes();
+                renderFooter();
+                return;
+            }
+
+            if (isWl && !isEnrolled && !(day.status === 'confirmed' && state.isEditingConfirmed)) {
+                state.selectedTime = null;
+                if (state.selectedWaitlistTimes.includes(slot)) {
+                    state.selectedWaitlistTimes = state.selectedWaitlistTimes.filter(t => t !== slot);
+                } else {
+                    state.selectedWaitlistTimes.push(slot);
+                }
+                renderTimes();
+                renderFooter();
+                return;
+            }
+
+            state.selectedWaitlistTimes = [];
+            state.pendingRemoveWaitlistTimes = [];
+            if (state.selectedTime === slot) {
+                state.selectedTime = null;
+            } else {
+                state.selectedTime = slot;
+            }
+
+            renderTimes();
+            renderFooter();
+        }
+
+        function startEditingConfirmed() {
+            const day = getDay(state.selectedDayId);
+            if (!day || day.status !== 'confirmed') return;
+            state.isEditingConfirmed = true;
+            state.selectedTime = day.confirmedTime;
+            document.getElementById('time-scroll-box').scrollTop = 0;
+            renderTimes();
+            renderFooter();
+        }
+
+        function cancelEditingConfirmed() {
+            const day = getDay(state.selectedDayId);
+            if (!day) return;
+            state.isEditingConfirmed = false;
+            state.selectedTime = day.status === 'confirmed' ? day.confirmedTime : null;
+            renderTimes();
+            renderFooter();
+        }
+
+        function openCancelModal() {
+            const day = getDay(state.selectedDayId);
+            if (!day || day.status !== 'confirmed') return;
+            document.getElementById('cancel-modal-text').textContent =
+                `Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend. Wil je de afspraak op ${day.name} ${day.num} om ${day.confirmedTime} annuleren?`;
+            document.getElementById('cancel-modal').classList.add('visible');
+        }
+
+        function closeCancelModal() {
+            document.getElementById('cancel-modal').classList.remove('visible');
+        }
+
+        function confirmCancellation() {
+            const day = getDay(state.selectedDayId);
+            closeCancelModal();
+            if (!day || day.status !== 'confirmed') return;
+            const oldTime = day.confirmedTime;
+            day.status = 'open';
+            day.confirmedTime = null;
+            state.isEditingConfirmed = false;
+            state.selectedTime = null;
+            showToast(`Afspraak geannuleerd (${day.name} ${day.num} om ${oldTime})`);
+            renderAll();
+        }
+
+        /* Render Section 3 — Dynamic Time Section / Detail View */
+        function renderTimes() {
+            const headerRow = document.getElementById('times-header-row');
+            const heading = document.getElementById('times-heading');
+            const backLink = document.getElementById('back-to-detail-btn');
+            const scrollBox = document.getElementById('time-scroll-box');
+            const emptyPrompt = document.getElementById('empty-prompt');
+            const detailCard = document.getElementById('detail-card');
+            const grid = document.getElementById('time-grid');
+
+            if (!state.selectedDayId) {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Beschikbare tijden';
+                heading.classList.remove('is-waitlist');
+                scrollBox.style.display = 'none';
+                detailCard.style.display = 'none';
+                emptyPrompt.style.display = 'flex';
+                return;
+            }
+
+            const day = getDay(state.selectedDayId);
+            emptyPrompt.style.display = 'none';
+
+            if (day.status === 'completed' && day.details) {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Afgelopen training';
+                heading.classList.remove('is-waitlist');
+                scrollBox.style.display = 'none';
+                detailCard.style.display = 'flex';
+
+                const toolsSummary = day.details.tools.length > 0 ? day.details.tools.join(', ') : 'Geen';
+                detailCard.innerHTML = `
+                    <div class="detail-time-pill is-completed">${day.confirmedTime} ✓</div>
+                    <span class="detail-status-badge">✓ Voltooid — ${day.name} ${day.num} dec</span>
+                    <div class="detail-summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Locatie</span>
+                            <span class="summary-value">${day.details.location}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Programma</span>
+                            <span class="summary-value">${day.details.program}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Tools</span>
+                            <span class="summary-value">${toolsSummary}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Partners</span>
+                            <span class="summary-value">${day.details.partners}</span>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button type="button" class="detail-btn rebook-btn" onclick="rebookCompletedSession('${day.id}')">Opnieuw boeken</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (day.status === 'confirmed' && !state.isEditingConfirmed) {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Jouw bevestigde afspraak';
+                heading.classList.remove('is-waitlist');
+                scrollBox.style.display = 'none';
+                detailCard.style.display = 'flex';
+
+                const toolsSummary = state.tools.length > 0 ? state.tools.join(', ') : 'Geen';
+                detailCard.innerHTML = `
+                    <div class="detail-time-pill">${day.confirmedTime}</div>
+                    <div class="detail-summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Locatie</span>
+                            <span class="summary-value">${state.location || 'Niet gekozen'}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Programma</span>
+                            <span class="summary-value">${state.program || 'Niet gekozen'}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Tools</span>
+                            <span class="summary-value">${toolsSummary}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Partners</span>
+                            <span class="summary-value">${state.partners || 'Alleen'}</span>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button type="button" class="detail-btn change-btn" onclick="startEditingConfirmed()">Uur wijzigen</button>
+                        <button type="button" class="detail-btn cancel-btn" onclick="openCancelModal()">Annuleren</button>
+                    </div>
+                `;
+                return;
+            }
+
+            detailCard.style.display = 'none';
+            scrollBox.style.display = 'block';
+
+            if (day.status === 'confirmed' && state.isEditingConfirmed) {
+                headerRow.classList.add('is-editing');
+                backLink.classList.add('visible');
+                heading.textContent = 'Kies een nieuw uur';
+                heading.classList.remove('is-waitlist');
+            } else if (day.status === 'waitlist') {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Volzet — kies 1 of meerdere uren';
+                heading.classList.add('is-waitlist');
+            } else {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Beschikbare tijden';
+                heading.classList.remove('is-waitlist');
+            }
+
+            grid.innerHTML = TIME_SLOTS.map(slot => {
+                const isConfirmed = day.status === 'confirmed' && day.confirmedTime === slot;
+                const isEnrolled = isEnrolledWaitlist(day.id, slot);
+                const isPendingRemove = state.pendingRemoveWaitlistTimes.includes(slot);
+                const isWaitlist = isWaitlistSlot(day, slot);
+                const isSelected = state.selectedTime === slot || state.selectedWaitlistTimes.includes(slot);
+
+                const classes = ['time-pill'];
+                let inner = `<span>${slot}</span>`;
+
+                if (isEnrolled) {
+                    if (isPendingRemove) {
+                        classes.push('is-enrolled', 'is-pending-remove');
+                        inner = `<span>${slot}</span><span class="time-pill-sub">wachtlijst</span>`;
+                    } else {
+                        classes.push('is-enrolled');
+                        inner = `<span>${slot}</span><span class="time-pill-sub">wachtend</span>`;
+                    }
+                } else if (isConfirmed) {
+                    classes.push('is-confirmed');
+                } else if (isWaitlist) {
+                    classes.push('is-waitlist');
+                    inner = `<span>${slot}</span><span class="time-pill-sub">wachtlijst</span>`;
+                }
+
+                if (isSelected) classes.push('is-selected');
+
+                return `<button type="button" class="${classes.join(' ')}" onclick="selectTime('${slot}')">${inner}</button>`;
+            }).join('');
+        }
+
+        /* Render Section 4 — Footer & Smart CTA */
+        function renderFooter() {
+            const noticeWrap = document.getElementById('notice-wrap');
+            const ctaBtn = document.getElementById('cta-btn');
+            ctaBtn.style.display = '';
+
+            const wlCount = state.selectedWaitlistTimes.length;
+            const rmCount = state.pendingRemoveWaitlistTimes.length;
+            if (state.selectedDayId && (wlCount > 0 || rmCount > 0)) {
+                const day = getDay(state.selectedDayId);
+                if (rmCount > 0 && wlCount === 0) {
+                    noticeWrap.innerHTML = `
+                        <p class="notice-line is-waitlist">${rmCount === 1 ? '1 uur wordt' : `${rmCount} uren worden`} uitgeschreven van de wachtlijst op ${day.name} ${day.num}.</p>
+                    `;
+                    ctaBtn.disabled = false;
+                    ctaBtn.classList.add('is-waitlist-btn');
+                    ctaBtn.textContent = 'Bevestigen wachtlijst';
+                } else if (rmCount > 0 && wlCount > 0) {
+                    noticeWrap.innerHTML = `
+                        <p class="notice-line is-waitlist">Wachtlijst voor ${day.name} ${day.num} wordt bijgewerkt (+${wlCount} / -${rmCount}).</p>
+                    `;
+                    ctaBtn.disabled = false;
+                    ctaBtn.classList.add('is-waitlist-btn');
+                    ctaBtn.textContent = 'Bevestigen wachtlijst';
+                } else {
+                    noticeWrap.innerHTML = `
+                        <p class="notice-line is-waitlist">Meerdere keuzes mogelijk: we verwittigen je zodra een gekozen uur op ${day.name} ${day.num} vrijkomt.</p>
+                    `;
+                    ctaBtn.disabled = false;
+                    ctaBtn.classList.add('is-waitlist-btn');
+                    ctaBtn.textContent = wlCount === 1
+                        ? 'Op wachtlijst zetten (1 uur)'
+                        : `Op wachtlijst zetten (${wlCount} uren)`;
+                }
+                return;
+            }
+
+            if (!state.selectedDayId) {
+                noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden.</p>`;
+                ctaBtn.disabled = true;
+                ctaBtn.classList.remove('is-waitlist-btn');
+                ctaBtn.textContent = 'Afspraak bevestigen';
+                return;
+            }
+
+            const day = getDay(state.selectedDayId);
+            const enrolledForDay = state.enrolledWaitlist[day.id] || [];
+
+            if (day.status === 'completed') {
+                noticeWrap.innerHTML = `<p class="notice-line">Deze training is voltooid op ${day.name} ${day.num} dec om ${day.confirmedTime}.</p>`;
+                ctaBtn.style.display = 'none';
+                return;
+            }
+
+            if (day.status === 'confirmed' && !state.isEditingConfirmed) {
+                noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend.</p>`;
+                ctaBtn.style.display = 'none';
+                ctaBtn.disabled = true;
+                return;
+            }
+
+            if (day.status === 'confirmed' && state.isEditingConfirmed) {
+                const isSameTime = !state.selectedTime || state.selectedTime === day.confirmedTime;
+                noticeWrap.innerHTML = `<p class="notice-line">Kies een ander uur om te wijzigen, of behoud ${day.confirmedTime}.</p>`;
+                ctaBtn.disabled = false;
+                ctaBtn.classList.remove('is-waitlist-btn');
+                ctaBtn.textContent = isSameTime ? `Behoud ${day.confirmedTime}` : 'Wijziging bevestigen';
+                return;
+            }
+
+            if (!state.selectedTime) {
+                if (enrolledForDay.length > 0) {
+                    noticeWrap.innerHTML = `<p class="notice-line is-waitlist">Je staat wachtend voor ${enrolledForDay.length === 1 ? '1 uur' : `${enrolledForDay.length} uren`} op ${day.name} ${day.num}. Tik op een oranje uur om uit te schrijven.</p>`;
+                    ctaBtn.disabled = false;
+                    ctaBtn.classList.add('is-waitlist-btn');
+                    ctaBtn.textContent = enrolledForDay.length === 1
+                        ? 'Alles uitschrijven (1 uur)'
+                        : `Alles uitschrijven (${enrolledForDay.length} uren)`;
+                } else {
+                    noticeWrap.innerHTML = `<p class="notice-line">${day.status === 'waitlist' ? 'Kies 1 of meerdere uren voor de wachtlijst.' : 'Kies een beschikbaar tijdstip.'}</p>`;
+                    ctaBtn.disabled = true;
+                    ctaBtn.classList.remove('is-waitlist-btn');
+                    ctaBtn.textContent = day.status === 'waitlist' ? 'Op wachtlijst zetten' : 'Afspraak bevestigen';
+                }
+                return;
+            }
+
+            noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend.</p>`;
+            ctaBtn.disabled = false;
+            ctaBtn.classList.remove('is-waitlist-btn');
+            ctaBtn.textContent = 'Afspraak bevestigen';
+        }
+
+        function handleCtaClick() {
+            if (!state.selectedDayId) return;
+            const day = getDay(state.selectedDayId);
+            if (!day) return;
+
+            if (day.status === 'confirmed' && state.isEditingConfirmed) {
+                if (!state.selectedTime || state.selectedTime === day.confirmedTime) {
+                    cancelEditingConfirmed();
+                    showToast(`Afspraak behouden om ${day.confirmedTime}`);
+                    return;
+                }
+            }
+
+            if (state.selectedWaitlistTimes.length > 0 || state.pendingRemoveWaitlistTimes.length > 0) {
+                if (!state.enrolledWaitlist[day.id]) state.enrolledWaitlist[day.id] = [];
+                const added = [...state.selectedWaitlistTimes];
+                const removed = [...state.pendingRemoveWaitlistTimes];
+
+                if (removed.length > 0) {
+                    state.enrolledWaitlist[day.id] = state.enrolledWaitlist[day.id].filter(t => !removed.includes(t));
+                }
+                added.forEach(t => {
+                    if (!state.enrolledWaitlist[day.id].includes(t)) {
+                        state.enrolledWaitlist[day.id].push(t);
+                    }
+                });
+                if (state.enrolledWaitlist[day.id].length === 0) {
+                    delete state.enrolledWaitlist[day.id];
+                }
+
+                state.selectedWaitlistTimes = [];
+                state.pendingRemoveWaitlistTimes = [];
+                state.selectedDayId = null;
+                state.selectedTime = null;
+
+                if (removed.length > 0 && added.length === 0) {
+                    showToast(removed.length === 1
+                        ? `Uitgeschreven van wachtlijst (${day.name} ${day.num} om ${removed[0]})`
+                        : `${removed.length} uren uitgeschreven van wachtlijst`);
+                } else if (removed.length > 0 && added.length > 0) {
+                    showToast(`Wachtlijst bijgewerkt voor ${day.name} ${day.num}`);
+                } else {
+                    showToast(added.length === 1
+                        ? `Op wachtlijst gezet: ${day.name} ${day.num} om ${added[0]}`
+                        : `${added.length} uren op wachtlijst gezet voor ${day.name} ${day.num}`);
+                }
+                renderAll();
+                return;
+            }
+
+            const enrolledForDay = state.enrolledWaitlist[day.id] || [];
+            if (!state.selectedTime && enrolledForDay.length > 0) {
+                const count = enrolledForDay.length;
+                delete state.enrolledWaitlist[day.id];
+                state.selectedDayId = null;
+                showToast(count === 1
+                    ? `Uitgeschreven van wachtlijst (${day.name} ${day.num})`
+                    : `Alle ${count} uren uitgeschreven van wachtlijst`);
+                renderAll();
+                return;
+            }
+
+            const slot = state.selectedTime;
+            if (!slot) return;
+
+            if (isWaitlistSlot(day, slot)) {
+                if (!state.enrolledWaitlist[day.id]) state.enrolledWaitlist[day.id] = [];
+                state.enrolledWaitlist[day.id].push(slot);
+                state.selectedDayId = null;
+                state.selectedTime = null;
+                showToast(`Op wachtlijst gezet: ${day.name} ${day.num} om ${slot}`);
+                renderAll();
+                return;
+            }
+
+            const wasEditing = day.status === 'confirmed' && state.isEditingConfirmed;
+            day.status = 'confirmed';
+            day.confirmedTime = slot;
+            state.isEditingConfirmed = false;
+            state.selectedDayId = null;
+            state.selectedTime = null;
+            state.selectedWaitlistTimes = [];
+            state.pendingRemoveWaitlistTimes = [];
+            showToast(wasEditing
+                ? `Gewijzigd naar ${day.name} ${day.num} om ${slot}`
+                : `Afspraak bevestigd: ${day.name} ${day.num} om ${slot}`);
+            renderAll();
+        }
+
+        function renderAll() {
+            renderSettings();
+            renderDays();
+            renderTimes();
+            renderFooter();
+        }
+
+        window.onload = function () {
+            renderAll();
+            setTimeout(() => scrollToDay(TODAY_ID, 'start'), 60);
+        };
+    </script>
+</body>
+</html>
