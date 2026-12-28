@@ -958,23 +958,57 @@
         /* Smartphone optimization: lock frame to full viewport so only the time grid scrolls */
         @media (max-width: 500px) {
             html, body {
-                height: 100dvh;
-                min-height: 100dvh;
+                height: 100%;
+                width: 100%;
                 overflow: hidden;
                 background-color: var(--bg-app);
             }
 
             .app-frame {
-                height: 100dvh;
+                position: fixed;
+                inset: 0;
+                height: 100%;
                 max-width: 100%;
                 overflow: hidden;
                 box-shadow: none;
             }
 
+            .app-header {
+                flex: 0 0 48px;
+            }
+
+            .settings-section {
+                padding: 8px 12px 6px;
+                gap: 6px;
+            }
+
+            .setting-pill {
+                height: 36px;
+                font-size: 13.5px;
+            }
+
+            .date-section {
+                padding: 6px 0 6px;
+            }
+
+            .month-header {
+                margin-bottom: 4px;
+            }
+
+            .day-pill {
+                height: 74px;
+            }
+
+            .date-divider {
+                height: 74px;
+            }
+
             .times-section {
                 flex: 1 1 0;
                 min-height: 0;
-                overflow: hidden;
+                padding: 8px 12px 4px;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .time-scroll-box {
@@ -983,9 +1017,23 @@
                 max-height: none;
             }
 
+            .detail-card {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .detail-btn {
+                height: 38px;
+            }
+
             .app-footer {
                 flex: 0 0 auto;
-                padding-bottom: max(14px, env(safe-area-inset-bottom));
+                padding: 6px 12px max(12px, env(safe-area-inset-bottom));
+                gap: 6px;
+            }
+
+            .cta-btn {
+                height: 44px;
             }
         }
     </style>
