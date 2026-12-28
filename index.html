@@ -955,37 +955,37 @@
         }
 
         /* Smartphone optimization: prevent squashing the time grid */
+        /* Smartphone optimization: lock frame to full viewport so only the time grid scrolls */
         @media (max-width: 500px) {
             html, body {
-                height: auto;
-                min-height: 100%;
-                overflow-y: auto;
-                align-items: flex-start;
+                height: 100dvh;
+                min-height: 100dvh;
+                overflow: hidden;
                 background-color: var(--bg-app);
             }
 
             .app-frame {
-                height: auto;
-                min-height: 100dvh;
+                height: 100dvh;
                 max-width: 100%;
-                overflow: visible;
+                overflow: hidden;
                 box-shadow: none;
             }
 
             .times-section {
-                flex: 1 0 auto;
-                overflow: visible;
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
             }
 
             .time-scroll-box {
-                min-height: 216px;
-                max-height: 36dvh;
+                flex: 1 1 0;
+                min-height: 0;
+                max-height: none;
             }
 
             .app-footer {
-                position: sticky;
-                bottom: 0;
-                z-index: 20;
+                flex: 0 0 auto;
+                padding-bottom: max(14px, env(safe-area-inset-bottom));
             }
         }
     </style>
