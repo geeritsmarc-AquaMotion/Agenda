@@ -1133,7 +1133,7 @@
                             <path d="M15 18l-6-6 6-6"/>
                         </svg>
                     </button>
-                    <span class="month-label">December 2026</span>
+                    <span id="month-label" class="month-label">December 2026</span>
                     <button type="button" class="month-nav-btn" aria-label="Scroll vooruit" onclick="scrollDateStrip(180)">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6"/>
@@ -1198,7 +1198,29 @@
 
         const TODAY_ID = '2026-12-14';
 
+        const MONTH_NAMES = [
+            'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
+            'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
+        ];
+
         const DAYS = [
+            // Extra voltooide afspraken vóór de NU-lijn (november & begin december 2026)
+            {
+                id: '2026-11-19', name: 'Do', num: '19', status: 'completed', confirmedTime: '11:00', waitlistSlots: [],
+                details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' }
+            },
+            {
+                id: '2026-11-23', name: 'Ma', num: '23', status: 'completed', confirmedTime: '09:20', waitlistSlots: [],
+                details: { location: 'Kapermolen', program: 'Krachttraining', tools: ['Dumbell Small'], partners: '2 pers: Mezelf, KJ' }
+            },
+            {
+                id: '2026-11-26', name: 'Do', num: '26', status: 'completed', confirmedTime: '15:40', waitlistSlots: [],
+                details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' }
+            },
+            {
+                id: '2026-11-30', name: 'Ma', num: '30', status: 'completed', confirmedTime: '10:00', waitlistSlots: [],
+                details: { location: 'Sportin Genk', program: 'Fitness', tools: ['Belt', 'HR Sensor'], partners: '1 pers: Alleen (Mezelf)' }
+            },
             {
                 id: '2026-12-03', name: 'Do', num: '3', status: 'completed', confirmedTime: '09:40', waitlistSlots: [],
                 details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' }
@@ -1211,65 +1233,127 @@
                 id: '2026-12-10', name: 'Do', num: '10', status: 'completed', confirmedTime: '14:00', waitlistSlots: [],
                 details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' }
             },
+            // December 2026 (vanaf vandaag)
             { id: '2026-12-14', name: 'Ma', num: '14', status: 'open', confirmedTime: null, waitlistSlots: [] },
             { id: '2026-12-15', name: 'Di', num: '15', status: 'open', confirmedTime: null, waitlistSlots: ['10:40', '11:20', '12:00'] },
             { id: '2026-12-16', name: 'Wo', num: '16', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '10:00', '11:00'] },
             { id: '2026-12-17', name: 'Do', num: '17', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
             { id: '2026-12-18', name: 'Vr', num: '18', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-20', name: 'Zo', num: '20', status: 'closed', confirmedTime: null, waitlistSlots: [] }
+            { id: '2026-12-20', name: 'Zo', num: '20', status: 'closed', confirmedTime: null, waitlistSlots: [] },
+            // Extra maand tot en met 20 januari 2027
+            { id: '2026-12-21', name: 'Ma', num: '21', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-22', name: 'Di', num: '22', status: 'open', confirmedTime: null, waitlistSlots: ['09:40', '10:20'] },
+            { id: '2026-12-23', name: 'Wo', num: '23', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-24', name: 'Do', num: '24', status: 'open', confirmedTime: null, waitlistSlots: ['11:00', '11:20'] },
+            { id: '2026-12-25', name: 'Vr', num: '25', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-26', name: 'Za', num: '26', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-27', name: 'Zo', num: '27', status: 'closed', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-28', name: 'Ma', num: '28', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-29', name: 'Di', num: '29', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
+            { id: '2026-12-30', name: 'Wo', num: '30', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2026-12-31', name: 'Do', num: '31', status: 'open', confirmedTime: null, waitlistSlots: ['14:00', '14:20'] },
+            { id: '2027-01-01', name: 'Vr', num: '1', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-02', name: 'Za', num: '2', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-03', name: 'Zo', num: '3', status: 'closed', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-04', name: 'Ma', num: '4', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-05', name: 'Di', num: '5', status: 'open', confirmedTime: null, waitlistSlots: ['10:00', '10:20'] },
+            { id: '2027-01-06', name: 'Wo', num: '6', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-07', name: 'Do', num: '7', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-08', name: 'Vr', num: '8', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-09', name: 'Za', num: '9', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
+            { id: '2027-01-10', name: 'Zo', num: '10', status: 'closed', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-11', name: 'Ma', num: '11', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-12', name: 'Di', num: '12', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '09:40'] },
+            { id: '2027-01-13', name: 'Wo', num: '13', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-14', name: 'Do', num: '14', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-15', name: 'Vr', num: '15', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-16', name: 'Za', num: '16', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-17', name: 'Zo', num: '17', status: 'closed', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-18', name: 'Ma', num: '18', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-19', name: 'Di', num: '19', status: 'open', confirmedTime: null, waitlistSlots: [] },
+            { id: '2027-01-20', name: 'Wo', num: '20', status: 'open', confirmedTime: null, waitlistSlots: [] }
         ];
 
-        const OPTIONS = {
-            location: ['AquaMotion', 'Kapermolen', 'Sportin Genk'],
-            program: ['Fitness', 'Krachttraining', 'Zwangerschap'],
-            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
-            partners: ['1 pers: Alleen (Mezelf)', '2 pers: Mezelf, KJ', '3 pers: Mezelf, KJ, PG']
-        };
+        function formatMonthTitle(dayId) {
+            const [year, month] = dayId.split('-').map(Number);
+            return `${MONTH_NAMES[month - 1]} ${year}`;
+        }
 
+        function updateMonthLabelFromScroll() {
+            const strip = document.getElementById('date-strip');
+            const label = document.getElementById('month-label');
+            if (!strip || !label) return;
+
+            const stripLeft = strip.getBoundingClientRect().left;
+            const buttons = strip.querySelectorAll('[data-day-id]');
+            for (const btn of buttons) {
+                const rect = btn.getBoundingClientRect();
+                if (rect.right > stripLeft + 10) {
+                    const nextTitle = formatMonthTitle(btn.dataset.dayId);
+                    if (label.textContent !== nextTitle) {
+                        label.textContent = nextTitle;
+                    }
+                    break;
+                }
+            }
+        }
+
+        /* Application state */
         const state = {
             location: null,
             program: 'Krachttraining',
-            tools: ['Dumbell Small', 'HR Sensor'],
+            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
             partners: '3 pers: Mezelf, KJ, PG',
             selectedDayId: null,
             selectedTime: null,
             selectedWaitlistTimes: [],
             pendingRemoveWaitlistTimes: [],
-            isEditingConfirmed: false,
-            enrolledWaitlist: {} // { dayId: ['10:40', ...] }
+            enrolledWaitlist: {},
+            isEditingConfirmed: false
         };
+
+        /* Helper functions */
+        function getDay(dayId) {
+            return DAYS.find(d => d.id === dayId) || null;
+        }
+
+        function isWaitlistSlot(day, slot) {
+            if (!day) return false;
+            return day.status === 'waitlist' || (Array.isArray(day.waitlistSlots) && day.waitlistSlots.includes(slot));
+        }
+
+        function isEnrolledWaitlist(dayId, slot) {
+            const list = state.enrolledWaitlist[dayId] || [];
+            return list.includes(slot);
+        }
+
+        function scrollDateStrip(amount) {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return;
+            strip.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        function scrollToDay(dayId, align = 'start') {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return;
+            const target = strip.querySelector(`[data-day-id="${dayId}"]`);
+            if (!target) return;
+            const targetRect = target.getBoundingClientRect();
+            const stripRect = strip.getBoundingClientRect();
+            const offset = targetRect.left - stripRect.left + strip.scrollLeft - (align === 'start' ? 36 : 0);
+            strip.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+        }
 
         let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
+            if (!toast) return;
             toast.textContent = message;
             toast.classList.add('visible');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
-        }
-
-        function getDay(id) {
-            return DAYS.find(d => d.id === id);
-        }
-
-        function isWaitlistSlot(day, slot) {
-            return day.status === 'waitlist' || day.waitlistSlots.includes(slot);
-        }
-
-        function isEnrolledWaitlist(dayId, slot) {
-            return Array.isArray(state.enrolledWaitlist[dayId]) && state.enrolledWaitlist[dayId].includes(slot);
-        }
-
-        function scrollDateStrip(delta) {
-            const strip = document.getElementById('date-strip');
-            strip.scrollBy({ left: delta, behavior: 'smooth' });
-        }
-
-        function scrollToDay(dayId, align = 'start') {
-            const el = document.querySelector(`[data-day-id="${dayId}"]`);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', inline: align, block: 'nearest' });
-            }
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2600);
         }
 
         /* Render Section 1 — Top Settings */
@@ -1865,7 +1949,14 @@
 
         window.onload = function () {
             renderAll();
-            setTimeout(() => scrollToDay(TODAY_ID, 'start'), 60);
+            const strip = document.getElementById('date-strip');
+            if (strip) {
+                strip.addEventListener('scroll', updateMonthLabelFromScroll, { passive: true });
+            }
+            setTimeout(() => {
+                scrollToDay(TODAY_ID, 'start');
+                updateMonthLabelFromScroll();
+            }, 60);
         };
     </script>
 </body>
