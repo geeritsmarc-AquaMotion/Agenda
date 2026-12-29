@@ -321,14 +321,14 @@
 
         /* Vertical divider between Past and Today */
         .date-divider {
-            flex: 0 0 22px;
-            min-width: 22px;
+            flex: 0 0 28px;
+            min-width: 28px;
             height: 82px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 4px;
             scroll-snap-align: start;
         }
 
@@ -340,18 +340,19 @@
         }
 
         .date-divider-label {
-            font-size: 8px;
+            font-size: 10px;
             font-weight: 800;
             color: var(--azure);
+            background-color: transparent;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
+            padding: 2px 0;
+            line-height: 1;
         }
 
-        /* Past Empty Day (no appointment) — faded, non-clickable */
-        .day-pill.is-past-empty {
-            border: 1px solid #E2E8F0;
+        /* Closed Day (after Nu-line) — subtle bg, light grey border & numbers, BLACK 'Gesloten' text */
+        .day-pill.is-closed {
+            border: 1.5px solid #CBD5E1;
             background-color: #F8FAFC;
             cursor: not-allowed;
         }
@@ -404,11 +405,13 @@
 
         /* Waitlist Day (Do 17) — only 'Wachtlijst' text in black */
         .day-pill.is-waitlist {
-            border: 1.5px dashed var(--slate-400);
+            border: 2.5px dashed var(--navy);
+            background-color: #F8FAFC;
         }
 
         .day-pill.is-waitlist.is-selected {
-            border: 2px dashed var(--azure);
+            border: 2.5px dashed var(--azure);
+            background-color: #F0F9FF;
         }
 
         .day-pill.is-waitlist .day-sub {
@@ -419,18 +422,20 @@
 
         /* Day with an active enrolled waitlist slot */
         .day-pill.is-waitlist-enrolled {
-            border: 2px dashed var(--orange);
+            border: 2.5px dashed var(--orange);
+            background-color: #FFF7F5;
         }
 
         .day-pill.is-waitlist-enrolled.is-selected {
-            border: 2px dashed var(--azure);
+            border: 2.5px dashed var(--azure);
+            background-color: #F0F9FF;
         }
 
         .day-pill.is-waitlist-enrolled .day-sub {
             color: var(--orange);
-            font-size: 12px;
+            font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: 0;
             margin-top: 2px;
         }
 
@@ -568,21 +573,25 @@
         }
 
         .time-pill.is-waitlist {
-            border: 1.5px dashed var(--slate-400);
+            border: 2.5px dashed var(--navy);
+            background-color: #F8FAFC;
             color: var(--navy);
         }
 
         .time-pill.is-waitlist.is-selected {
-            border: 2px dashed var(--azure);
+            border: 2.5px dashed var(--azure);
+            background-color: #F0F9FF;
         }
 
         .time-pill.is-enrolled {
-            border: 2px dashed var(--orange);
+            border: 2.5px dashed var(--orange);
+            background-color: #FFF7F5;
             color: var(--orange);
         }
 
         .time-pill.is-enrolled.is-pending-remove {
-            border: 1.5px dashed var(--slate-400);
+            border: 2.5px dashed var(--slate-400);
+            background-color: #F8FAFC;
             color: var(--navy);
         }
 
@@ -1202,7 +1211,7 @@
                 id: '2026-12-10', name: 'Do', num: '10', status: 'completed', confirmedTime: '14:00', waitlistSlots: [],
                 details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' }
             },
-            { id: '2026-12-14', name: 'Ma', num: '14', status: 'confirmed', confirmedTime: '10:20', waitlistSlots: [] },
+            { id: '2026-12-14', name: 'Ma', num: '14', status: 'open', confirmedTime: null, waitlistSlots: [] },
             { id: '2026-12-15', name: 'Di', num: '15', status: 'open', confirmedTime: null, waitlistSlots: ['10:40', '11:20', '12:00'] },
             { id: '2026-12-16', name: 'Wo', num: '16', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '10:00', '11:00'] },
             { id: '2026-12-17', name: 'Do', num: '17', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
@@ -1222,8 +1231,8 @@
             program: 'Krachttraining',
             tools: ['Dumbell Small', 'HR Sensor'],
             partners: '3 pers: Mezelf, KJ, PG',
-            selectedDayId: TODAY_ID,
-            selectedTime: '10:20',
+            selectedDayId: null,
+            selectedTime: null,
             selectedWaitlistTimes: [],
             pendingRemoveWaitlistTimes: [],
             isEditingConfirmed: false,
@@ -1354,15 +1363,13 @@
                     classes.push('is-waitlist');
                     if (waitlistedForDay.length > 0) {
                         classes.push('is-waitlist-enrolled');
-                        subText = waitlistedForDay.length === 1 ? waitlistedForDay[0] : `${waitlistedForDay.length} uren`;
-                        waitlistTag = '<span class="day-waitlist-tag">Wachtend</span>';
+                        subText = 'Wachtend';
                     } else {
                         subText = 'Wachtlijst';
                     }
                 } else if (waitlistedForDay.length > 0) {
                     classes.push('is-waitlist-enrolled');
-                    subText = waitlistedForDay.length === 1 ? waitlistedForDay[0] : `${waitlistedForDay.length} uren`;
-                    waitlistTag = '<span class="day-waitlist-tag">Wachtend</span>';
+                    subText = 'Wachtend';
                 }
 
                 if (isSelected) classes.push('is-selected');
@@ -1567,9 +1574,6 @@
                             <span class="summary-label">Partners</span>
                             <span class="summary-value">${day.details.partners}</span>
                         </div>
-                    </div>
-                    <div class="detail-actions">
-                        <button type="button" class="detail-btn rebook-btn" onclick="rebookCompletedSession('${day.id}')">Opnieuw boeken</button>
                     </div>
                 `;
                 return;
