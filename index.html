@@ -111,7 +111,6 @@
         .detail-btn { height: 42px; border-radius: 9999px; background-color: var(--white); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
         .detail-btn.change-btn { border: 1.5px solid var(--navy); color: var(--navy); }
         .detail-btn.cancel-btn { border: 1.5px solid var(--orange); color: var(--orange); }
-        .detail-btn.rebook-btn { grid-column: 1 / -1; border: 2px solid var(--orange); color: var(--orange); }
         .app-footer { flex: 0 0 auto; padding: 8px 14px 14px; background-color: var(--bg-app); border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
         .notice-wrap { min-height: 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2px; }
         .notice-line { font-size: 12.5px; line-height: 1.35; color: var(--waitlist-navy); font-weight: 700; }
@@ -365,13 +364,6 @@
             document.getElementById('time-scroll-box').scrollTop = 0;
             renderAll();
         }
-        function rebookCompletedSession(dayId) {
-            const day = getDay(dayId);
-            if (!day || day.status !== 'completed' || !day.details) return;
-            state.location = day.details.location; state.program = day.details.program; state.tools = [...day.details.tools]; state.partners = day.details.partners;
-            state.selectedDayId = '2026-12-15'; state.selectedTime = null; state.isEditingConfirmed = false;
-            renderAll(); setTimeout(() => scrollToDay(TODAY_ID, 'start'), 60); showToast('Instellingen overgenomen — kies een uur op Di 15');
-        }
         function selectTime(slot) {
             const day = getDay(state.selectedDayId); if (!day) return;
             const isWl = isWaitlistSlot(day, slot), isEnrolled = isEnrolledWaitlist(day.id, slot);
@@ -434,7 +426,7 @@
                 heading.textContent = day.status === 'completed' ? 'Voltooide training' : 'Jouw bevestigde afspraak';
                 scrollBox.style.display = 'none'; emptyPrompt.style.display = 'none'; detailCard.style.display = 'flex';
                 const d = day.details || { location: state.location || 'Niet gekozen', program: state.program || 'Niet gekozen', tools: state.tools, partners: state.partners || 'Alleen (Mezelf)' };
-                detailCard.innerHTML = `<div class="detail-time-pill ${day.status === 'completed' ? 'is-completed' : ''}">${day.name} ${day.num} — ${day.confirmedTime}</div><span class="detail-status-badge">${day.status === 'completed' ? '✓ Gedaan' : 'Bevestigd'}</span><div class="detail-summary-grid"><div class="summary-item"><span class="summary-label">Locatie</span><span class="summary-value">${d.location}</span></div><div class="summary-item"><span class="summary-label">Programma</span><span class="summary-value">${d.program}</span></div><div class="summary-item"><span class="summary-label">Tools</span><span class="summary-value">${d.tools && d.tools.length > 0 ? d.tools.join(', ') : 'Geen'}</span></div><div class="summary-item"><span class="summary-label">Partners</span><span class="summary-value">${d.partners}</span></div></div><div class="detail-actions">${day.status === 'completed' ? `<button type="button" class="detail-btn rebook-btn" onclick="rebookCompletedSession('${day.id}')">Opnieuw boeken met deze instellingen</button>` : `<button type="button" class="detail-btn change-btn" onclick="startEditingConfirmed()">Wijzigen</button><button type="button" class="detail-btn cancel-btn" onclick="openCancelModal()">Annuleren</button>`}</div>`;
+                detailCard.innerHTML = `<div class="detail-time-pill ${day.status === 'completed' ? 'is-completed' : ''}">${day.name} ${day.num} — ${day.confirmedTime}</div><span class="detail-status-badge">${day.status === 'completed' ? '✓ Gedaan' : 'Bevestigd'}</span><div class="detail-summary-grid"><div class="summary-item"><span class="summary-label">Locatie</span><span class="summary-value">${d.location}</span></div><div class="summary-item"><span class="summary-label">Programma</span><span class="summary-value">${d.program}</span></div><div class="summary-item"><span class="summary-label">Tools</span><span class="summary-value">${d.tools && d.tools.length > 0 ? d.tools.join(', ') : 'Geen'}</span></div><div class="summary-item"><span class="summary-label">Partners</span><span class="summary-value">${d.partners}</span></div></div>${day.status === 'completed' ? '' : `<div class="detail-actions"><button type="button" class="detail-btn change-btn" onclick="startEditingConfirmed()">Wijzigen</button><button type="button" class="detail-btn cancel-btn" onclick="openCancelModal()">Annuleren</button></div>`}`;
                 return;
             }
             emptyPrompt.style.display = 'none'; detailCard.style.display = 'none'; scrollBox.style.display = 'block';
