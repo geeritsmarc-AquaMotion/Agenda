@@ -99,6 +99,8 @@
         .time-pill-sub { font-size: 9px; font-weight: 700; color: var(--slate-500); text-transform: lowercase; margin-top: 1px; }
         .time-pill.is-enrolled .time-pill-sub { color: var(--orange); }
         .empty-prompt { flex: 1; min-height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #CBD5E1; border-radius: 18px; background-color: var(--white); color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.4; text-align: center; padding: 16px; }
+        .confirmed-tab-card { position: relative; margin-top: 8px; background: var(--white); border: 2px solid var(--orange); border-radius: 18px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 6px 18px rgba(224, 89, 61, 0.12); width: 100%; }
+        .tab-caret { position: absolute; top: -9px; left: 50%; width: 14px; height: 14px; background: var(--white); border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); transform: translateX(-50%) rotate(45deg); transition: opacity 0.2s ease; pointer-events: none; opacity: 0; }
         .detail-card { background-color: var(--white); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
         .detail-time-pill { padding: 6px 20px; border-radius: 9999px; border: 2px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 10px rgba(224, 89, 61, 0.16); color: var(--orange); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
         .detail-time-pill.is-completed { border-color: #CBD5E1; background-color: var(--white); box-shadow: none; color: var(--slate-500); font-size: 17px; }
@@ -195,6 +197,7 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 <span>Selecteer een dag<br>om beschikbare tijdstippen te bekijken</span>
             </div>
+            <div id="confirmed-tab-card" class="confirmed-tab-card" style="display: none;"></div>
             <div id="detail-card" class="detail-card" style="display: none;"></div>
         </section>
         <footer class="app-footer">
@@ -280,6 +283,24 @@
                     break;
                 }
             }
+        }
+        function updateConfirmedTabPointer() {
+            const card = document.getElementById('confirmed-tab-card');
+            if (!card || card.style.display === 'none' || !state.lastConfirmedBooking || !state.lastConfirmedBooking.dayId) return;
+            const caret = card.querySelector('.tab-caret');
+            const strip = document.getElementById('date-strip');
+            if (!caret || !strip) return;
+            const targetBtn = strip.querySelector(`[data-day-id="${state.lastConfirmedBooking.dayId}"]`);
+            if (!targetBtn) { caret.style.opacity = '0'; return; }
+            const btnRect = targetBtn.getBoundingClientRect();
+            const stripRect = strip.getBoundingClientRect();
+            const isVisible = btnRect.right > stripRect.left && btnRect.left < stripRect.right;
+            if (!isVisible) { caret.style.opacity = '0'; return; }
+            const cardRect = card.getBoundingClientRect();
+            const rawCenter = (btnRect.left + btnRect.width / 2) - cardRect.left;
+            const clampedLeft = Math.max(22, Math.min(cardRect.width - 22, rawCenter));
+            caret.style.left = `${clampedLeft}px`;
+            caret.style.opacity = '1';
         }
         const state = { location: null, program: 'Krachttraining', tools: ['Belt', 'Dumbell Small', 'HR Sensor'], partners: '3 pers: Mezelf, KJ, PG', selectedDayId: null, selectedTime: null, selectedWaitlistTimes: [], pendingRemoveWaitlistTimes: [], enrolledWaitlist: {}, isEditingConfirmed: false, lastConfirmedBooking: null };
         function getDay(dayId) { return DAYS.find(d => d.id === dayId) || null; }
@@ -407,18 +428,24 @@
             showToast(`Afspraak geannuleerd (${day.name} ${day.num} om ${oldTime})`); renderAll();
         }
         function renderTimes() {
-            const headerRow = document.getElementById('times-header-row'), heading = document.getElementById('times-heading'), backLink = document.getElementById('back-to-detail-btn'), scrollBox = document.getElementById('time-scroll-box'), emptyPrompt = document.getElementById('empty-prompt'), detailCard = document.getElementById('detail-card'), grid = document.getElementById('time-grid');
+            const headerRow = document.getElementById('times-header-row'), heading = document.getElementById('times-heading'), backLink = document.getElementById('back-to-detail-btn'), scrollBox = document.getElementById('time-scroll-box'), emptyPrompt = document.getElementById('empty-prompt'), confirmedTabCard = document.getElementById('confirmed-tab-card'), detailCard = document.getElementById('detail-card'), grid = document.getElementById('time-grid');
             if (!state.selectedDayId) {
                 headerRow.classList.remove('is-editing'); backLink.classList.remove('visible'); heading.textContent = ''; heading.classList.remove('is-waitlist');
-                scrollBox.style.display = 'none'; detailCard.style.display = 'none'; emptyPrompt.style.display = 'flex';
+                scrollBox.style.display = 'none'; detailCard.style.display = 'none';
                 if (state.lastConfirmedBooking) {
                     const b = state.lastConfirmedBooking;
-                    emptyPrompt.innerHTML = `<div style="color: #E0593D; font-size: 15.5px; font-weight: 800; margin-bottom: 2px;">✓ Afspraak bevestigd (${b.dayName} ${b.dayNum} om ${b.time})</div><div class="detail-summary-grid" style="margin: 6px 0 8px; text-align: left;"><div class="summary-item"><span class="summary-label">Locatie</span><span class="summary-value">${b.location}</span></div><div class="summary-item"><span class="summary-label">Programma</span><span class="summary-value">${b.program}</span></div><div class="summary-item"><span class="summary-label">Tools</span><span class="summary-value">${b.tools.length > 0 ? b.tools.join(', ') : 'Geen'}</span></div><div class="summary-item"><span class="summary-label">Partners</span><span class="summary-value">${b.partners}</span></div></div><span>Selecteer een dag<br>om beschikbare tijdstippen te bekijken</span>`;
+                    emptyPrompt.style.display = 'none';
+                    confirmedTabCard.style.display = 'flex';
+                    confirmedTabCard.innerHTML = `<span class="tab-caret" aria-hidden="true"></span><div style="color: #E0593D; font-size: 15.5px; font-weight: 800;">✓ Afspraak bevestigd (${b.dayName} ${b.dayNum} om ${b.time})</div><div class="detail-summary-grid" style="text-align: left;"><div class="summary-item"><span class="summary-label">Locatie</span><span class="summary-value">${b.location}</span></div><div class="summary-item"><span class="summary-label">Programma</span><span class="summary-value">${b.program}</span></div><div class="summary-item"><span class="summary-label">Tools</span><span class="summary-value">${b.tools.length > 0 ? b.tools.join(', ') : 'Geen'}</span></div><div class="summary-item"><span class="summary-label">Partners</span><span class="summary-value">${b.partners}</span></div></div>`;
+                    requestAnimationFrame(updateConfirmedTabPointer);
                 } else {
+                    confirmedTabCard.style.display = 'none';
+                    emptyPrompt.style.display = 'flex';
                     emptyPrompt.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Selecteer een dag<br>om beschikbare tijdstippen te bekijken</span>`;
                 }
                 return;
             }
+            confirmedTabCard.style.display = 'none';
             const day = getDay(state.selectedDayId);
             const isEditing = day.status === 'confirmed' && state.isEditingConfirmed;
             if (day.status === 'completed' || (day.status === 'confirmed' && !isEditing)) {
@@ -494,7 +521,7 @@
             if (isWaitlistSlot(day, slot)) { if (!state.enrolledWaitlist[day.id]) state.enrolledWaitlist[day.id] = []; state.enrolledWaitlist[day.id].push(slot); state.selectedDayId = null; state.selectedTime = null; showToast(`Op wachtlijst gezet: ${day.name} ${day.num} om ${slot}`); renderAll(); return; }
             const wasEditing = day.status === 'confirmed' && state.isEditingConfirmed;
             day.status = 'confirmed'; day.confirmedTime = slot;
-            state.lastConfirmedBooking = { dayName: day.name, dayNum: day.num, time: slot, location: state.location || 'Niet gekozen', program: state.program || 'Niet gekozen', tools: [...state.tools], partners: state.partners || 'Alleen' };
+            state.lastConfirmedBooking = { dayId: day.id, dayName: day.name, dayNum: day.num, time: slot, location: state.location || 'Niet gekozen', program: state.program || 'Niet gekozen', tools: [...state.tools], partners: state.partners || 'Alleen' };
             state.isEditingConfirmed = false; state.selectedDayId = null; state.selectedTime = null; state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = [];
             showToast(wasEditing ? `Gewijzigd naar ${day.name} ${day.num} om ${slot}` : `Afspraak bevestigd: ${day.name} ${day.num} om ${slot}`);
             renderAll();
@@ -503,7 +530,8 @@
         window.onload = function () {
             renderAll();
             const strip = document.getElementById('date-strip');
-            if (strip) strip.addEventListener('scroll', updateMonthLabelFromScroll, { passive: true });
+            if (strip) strip.addEventListener('scroll', () => { updateMonthLabelFromScroll(); updateConfirmedTabPointer(); }, { passive: true });
+            window.addEventListener('resize', updateConfirmedTabPointer);
             setTimeout(() => { scrollToDay(TODAY_ID, 'start'); updateMonthLabelFromScroll(); }, 60);
         };
     </script>
