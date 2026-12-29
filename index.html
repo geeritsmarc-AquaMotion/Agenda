@@ -101,6 +101,14 @@
         .empty-prompt { flex: 1; min-height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #CBD5E1; border-radius: 18px; background-color: var(--white); color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.4; text-align: center; padding: 16px; }
         .confirmed-tab-card { position: relative; margin-top: 8px; background: var(--white); border: 2px solid var(--orange); border-radius: 18px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 6px 18px rgba(224, 89, 61, 0.12); width: 100%; }
         .tab-caret { position: absolute; top: -9px; left: 50%; width: 14px; height: 14px; background: var(--white); border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); transform: translateX(-50%) rotate(45deg); transition: opacity 0.2s ease; pointer-events: none; opacity: 0; }
+        .confirmed-tab-card.is-waitlist-card { border-color: var(--waitlist-navy); box-shadow: 0 6px 18px rgba(30, 58, 95, 0.12); }
+        .confirmed-tab-card.is-waitlist-card .tab-caret { border-top-color: var(--waitlist-navy); border-left-color: var(--waitlist-navy); }
+        .wl-mini-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
+        .wl-mini-pill { padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 800; line-height: 1.2; }
+        .wl-mini-pill.is-active { border: 1.5px dashed var(--orange); background-color: #FFF7F5; color: var(--orange); }
+        .confirmed-tab-card.is-waitlist-card { border-color: var(--waitlist-navy); box-shadow: 0 6px 18px rgba(30, 58, 95, 0.14); }
+        .confirmed-tab-card.is-waitlist-card .tab-caret { border-top-color: var(--waitlist-navy); border-left-color: var(--waitlist-navy); }
+        .wl-mini-pill.is-active, .wl-mini-pill.is-added { background-color: #FFF7F5; color: var(--orange); border: 1.5px solid var(--orange); }
         .detail-card { background-color: var(--white); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
         .detail-time-pill { padding: 6px 20px; border-radius: 9999px; border: 2px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 10px rgba(224, 89, 61, 0.16); color: var(--orange); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
         .detail-time-pill.is-completed { border-color: #CBD5E1; background-color: var(--white); box-shadow: none; color: var(--slate-500); font-size: 17px; }
@@ -286,11 +294,12 @@
         }
         function updateConfirmedTabPointer() {
             const card = document.getElementById('confirmed-tab-card');
-            if (!card || card.style.display === 'none' || !state.lastConfirmedBooking || !state.lastConfirmedBooking.dayId) return;
+            const activeTab = state.lastConfirmedBooking || state.lastWaitlistAction;
+            if (!card || card.style.display === 'none' || !activeTab || !activeTab.dayId) return;
             const caret = card.querySelector('.tab-caret');
             const strip = document.getElementById('date-strip');
             if (!caret || !strip) return;
-            const targetBtn = strip.querySelector(`[data-day-id="${state.lastConfirmedBooking.dayId}"]`);
+            const targetBtn = strip.querySelector(`[data-day-id="${activeTab.dayId}"]`);
             if (!targetBtn) { caret.style.opacity = '0'; return; }
             const btnRect = targetBtn.getBoundingClientRect();
             const stripRect = strip.getBoundingClientRect();
@@ -302,7 +311,7 @@
             caret.style.left = `${clampedLeft}px`;
             caret.style.opacity = '1';
         }
-        const state = { location: null, program: 'Krachttraining', tools: ['Belt', 'Dumbell Small', 'HR Sensor'], partners: '3 pers: Mezelf, KJ, PG', selectedDayId: null, selectedTime: null, selectedWaitlistTimes: [], pendingRemoveWaitlistTimes: [], enrolledWaitlist: {}, isEditingConfirmed: false, lastConfirmedBooking: null };
+        const state = { location: null, program: 'Krachttraining', tools: ['Belt', 'Dumbell Small', 'HR Sensor'], partners: '3 pers: Mezelf, KJ, PG', selectedDayId: null, selectedTime: null, selectedWaitlistTimes: [], pendingRemoveWaitlistTimes: [], enrolledWaitlist: {}, isEditingConfirmed: false, lastConfirmedBooking: null, lastWaitlistAction: null };
         function getDay(dayId) { return DAYS.find(d => d.id === dayId) || null; }
         function isWaitlistSlot(day, slot) { return day && (day.status === 'waitlist' || (Array.isArray(day.waitlistSlots) && day.waitlistSlots.includes(slot))); }
         function isEnrolledWaitlist(dayId, slot) { return (state.enrolledWaitlist[dayId] || []).includes(slot); }
@@ -379,6 +388,7 @@
             const day = getDay(dayId);
             if (!day || day.status === 'closed' || day.status === 'past-empty') return;
             state.lastConfirmedBooking = null;
+            state.lastWaitlistAction = null;
             if (state.selectedDayId === dayId) { state.selectedDayId = null; state.selectedTime = null; state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = []; state.isEditingConfirmed = false; renderAll(); return; }
             state.selectedDayId = dayId; state.isEditingConfirmed = false; state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = [];
             state.selectedTime = (day.status === 'confirmed' || day.status === 'completed') ? day.confirmedTime : null;
@@ -435,8 +445,30 @@
                 if (state.lastConfirmedBooking) {
                     const b = state.lastConfirmedBooking;
                     emptyPrompt.style.display = 'none';
+                    confirmedTabCard.classList.remove('is-waitlist-card');
                     confirmedTabCard.style.display = 'flex';
                     confirmedTabCard.innerHTML = `<span class="tab-caret" aria-hidden="true"></span><div style="color: #E0593D; font-size: 15.5px; font-weight: 800;">✓ Afspraak bevestigd (${b.dayName} ${b.dayNum} om ${b.time})</div><div class="detail-summary-grid" style="text-align: left;"><div class="summary-item"><span class="summary-label">Locatie</span><span class="summary-value">${b.location}</span></div><div class="summary-item"><span class="summary-label">Programma</span><span class="summary-value">${b.program}</span></div><div class="summary-item"><span class="summary-label">Tools</span><span class="summary-value">${b.tools.length > 0 ? b.tools.join(', ') : 'Geen'}</span></div><div class="summary-item"><span class="summary-label">Partners</span><span class="summary-value">${b.partners}</span></div></div>`;
+                    requestAnimationFrame(updateConfirmedTabPointer);
+                } else if (state.lastWaitlistAction) {
+                    const w = state.lastWaitlistAction;
+                    const activeSorted = [...(w.activeTimes || [])].sort();
+                    const addedSet = new Set(w.added || []);
+                    const removedSorted = [...(w.removed || [])].sort();
+                    const title = w.action === 'removed'
+                        ? (removedSorted.length === 1 ? `Uitgeschreven van wachtlijst (${w.dayName} ${w.dayNum})` : `${removedSorted.length} uren uitgeschreven (${w.dayName} ${w.dayNum})`)
+                        : w.action === 'updated'
+                            ? `Wachtlijst bijgewerkt (${w.dayName} ${w.dayNum})`
+                            : `Op wachtlijst (${w.dayName} ${w.dayNum})`;
+                    const activeHtml = activeSorted.length > 0
+                        ? `<span class="wl-section-label">Actieve wachtlijsturen (${activeSorted.length})</span><div class="wl-mini-pills">${activeSorted.map(t => `<span class="wl-mini-pill ${addedSet.has(t) ? 'is-added' : 'is-active'}">${t}</span>`).join('')}</div>`
+                        : `<span class="wl-section-label">Geen actieve wachtlijsturen meer</span>`;
+                    const removedHtml = removedSorted.length > 0
+                        ? `<span class="wl-section-label">Uitgeschreven (${removedSorted.length})</span><div class="wl-mini-pills">${removedSorted.map(t => `<span class="wl-mini-pill is-removed">${t}</span>`).join('')}</div>`
+                        : '';
+                    emptyPrompt.style.display = 'none';
+                    confirmedTabCard.classList.add('is-waitlist-card');
+                    confirmedTabCard.style.display = 'flex';
+                    confirmedTabCard.innerHTML = `<span class="tab-caret" aria-hidden="true"></span><div style="color: #1E3A5F; font-size: 15.5px; font-weight: 800;">${title}</div>${activeHtml}${removedHtml}`;
                     requestAnimationFrame(updateConfirmedTabPointer);
                 } else {
                     confirmedTabCard.style.display = 'none';
@@ -445,6 +477,7 @@
                 }
                 return;
             }
+            confirmedTabCard.classList.remove('is-waitlist-card');
             confirmedTabCard.style.display = 'none';
             const day = getDay(state.selectedDayId);
             const isEditing = day.status === 'confirmed' && state.isEditingConfirmed;
@@ -504,11 +537,24 @@
             if (!state.selectedDayId) return; const day = getDay(state.selectedDayId); if (!day) return;
             if (day.status === 'confirmed' && state.isEditingConfirmed && (!state.selectedTime || state.selectedTime === day.confirmedTime)) { cancelEditingConfirmed(); showToast(`Afspraak behouden om ${day.confirmedTime}`); return; }
             if (state.selectedWaitlistTimes.length > 0 || state.pendingRemoveWaitlistTimes.length > 0) {
-                if (!state.enrolledWaitlist[day.id]) state.enrolledWaitlist[day.id] = [];
-                const added = [...state.selectedWaitlistTimes], removed = [...state.pendingRemoveWaitlistTimes];
-                if (removed.length > 0) state.enrolledWaitlist[day.id] = state.enrolledWaitlist[day.id].filter(t => !removed.includes(t));
-                added.forEach(t => { if (!state.enrolledWaitlist[day.id].includes(t)) state.enrolledWaitlist[day.id].push(t); });
-                if (state.enrolledWaitlist[day.id].length === 0) delete state.enrolledWaitlist[day.id];
+                const existing = state.enrolledWaitlist[day.id] || [];
+                const added = [...state.selectedWaitlistTimes];
+                const removed = [...state.pendingRemoveWaitlistTimes];
+                const merged = existing.filter(t => !removed.includes(t));
+                added.forEach(t => { if (!merged.includes(t)) merged.push(t); });
+                merged.sort();
+                if (merged.length > 0) state.enrolledWaitlist[day.id] = merged;
+                else delete state.enrolledWaitlist[day.id];
+                state.lastConfirmedBooking = null;
+                state.lastWaitlistAction = {
+                    dayId: day.id,
+                    dayName: day.name,
+                    dayNum: day.num,
+                    action: removed.length > 0 && added.length === 0 ? 'removed' : (removed.length > 0 && added.length > 0 ? 'updated' : 'added'),
+                    added: [...added].sort(),
+                    removed: [...removed].sort(),
+                    activeTimes: [...(state.enrolledWaitlist[day.id] || [])]
+                };
                 state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = []; state.selectedDayId = null; state.selectedTime = null;
                 if (removed.length > 0 && added.length === 0) showToast(removed.length === 1 ? `Uitgeschreven van wachtlijst (${day.name} ${day.num} om ${removed[0]})` : `${removed.length} uren uitgeschreven van wachtlijst`);
                 else if (removed.length > 0 && added.length > 0) showToast(`Wachtlijst bijgewerkt voor ${day.name} ${day.num}`);
@@ -516,11 +562,47 @@
                 renderAll(); return;
             }
             const enrolledForDay = state.enrolledWaitlist[day.id] || [];
-            if (!state.selectedTime && enrolledForDay.length > 0) { const count = enrolledForDay.length; delete state.enrolledWaitlist[day.id]; state.selectedDayId = null; showToast(count === 1 ? `Uitgeschreven van wachtlijst (${day.name} ${day.num})` : `Alle ${count} uren uitgeschreven van wachtlijst`); renderAll(); return; }
+            if (!state.selectedTime && enrolledForDay.length > 0) {
+                const removedAll = [...enrolledForDay].sort();
+                const count = removedAll.length;
+                delete state.enrolledWaitlist[day.id];
+                state.lastConfirmedBooking = null;
+                state.lastWaitlistAction = {
+                    dayId: day.id,
+                    dayName: day.name,
+                    dayNum: day.num,
+                    action: 'removed',
+                    added: [],
+                    removed: removedAll,
+                    activeTimes: []
+                };
+                state.selectedDayId = null;
+                showToast(count === 1 ? `Uitgeschreven van wachtlijst (${day.name} ${day.num})` : `Alle ${count} uren uitgeschreven van wachtlijst`);
+                renderAll(); return;
+            }
             const slot = state.selectedTime; if (!slot) return;
-            if (isWaitlistSlot(day, slot)) { if (!state.enrolledWaitlist[day.id]) state.enrolledWaitlist[day.id] = []; state.enrolledWaitlist[day.id].push(slot); state.selectedDayId = null; state.selectedTime = null; showToast(`Op wachtlijst gezet: ${day.name} ${day.num} om ${slot}`); renderAll(); return; }
+            if (isWaitlistSlot(day, slot)) {
+                const merged = [...(state.enrolledWaitlist[day.id] || [])];
+                if (!merged.includes(slot)) merged.push(slot);
+                merged.sort();
+                state.enrolledWaitlist[day.id] = merged;
+                state.lastConfirmedBooking = null;
+                state.lastWaitlistAction = {
+                    dayId: day.id,
+                    dayName: day.name,
+                    dayNum: day.num,
+                    action: 'added',
+                    added: [slot],
+                    removed: [],
+                    activeTimes: [...merged]
+                };
+                state.selectedDayId = null; state.selectedTime = null;
+                showToast(`Op wachtlijst gezet: ${day.name} ${day.num} om ${slot}`);
+                renderAll(); return;
+            }
             const wasEditing = day.status === 'confirmed' && state.isEditingConfirmed;
             day.status = 'confirmed'; day.confirmedTime = slot;
+            state.lastWaitlistAction = null;
             state.lastConfirmedBooking = { dayId: day.id, dayName: day.name, dayNum: day.num, time: slot, location: state.location || 'Niet gekozen', program: state.program || 'Niet gekozen', tools: [...state.tools], partners: state.partners || 'Alleen' };
             state.isEditingConfirmed = false; state.selectedDayId = null; state.selectedTime = null; state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = [];
             showToast(wasEditing ? `Gewijzigd naar ${day.name} ${day.num} om ${slot}` : `Afspraak bevestigd: ${day.name} ${day.num} om ${slot}`);
