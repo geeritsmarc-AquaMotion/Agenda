@@ -1534,7 +1534,7 @@
             if (!state.selectedDayId) {
                 headerRow.classList.remove('is-editing');
                 backLink.classList.remove('visible');
-                heading.textContent = 'Beschikbare tijden';
+                heading.textContent = '';
                 heading.classList.remove('is-waitlist');
                 scrollBox.style.display = 'none';
                 detailCard.style.display = 'none';
@@ -1542,6 +1542,7 @@
                 return;
             }
 
+            headerRow.style.display = '';
             const day = getDay(state.selectedDayId);
             emptyPrompt.style.display = 'none';
 
@@ -1622,17 +1623,22 @@
             if (day.status === 'confirmed' && state.isEditingConfirmed) {
                 headerRow.classList.add('is-editing');
                 backLink.classList.add('visible');
-                heading.textContent = 'Kies een nieuw uur';
+                heading.textContent = 'Kies een nieuw tijdstip';
                 heading.classList.remove('is-waitlist');
             } else if (day.status === 'waitlist') {
                 headerRow.classList.remove('is-editing');
                 backLink.classList.remove('visible');
-                heading.textContent = 'Volzet — kies 1 of meerdere uren';
+                heading.textContent = 'Volzet - Kies 1 of meerdere tijdstippen voor de wachtlijst';
+                heading.classList.add('is-waitlist');
+            } else if (state.selectedWaitlistTimes.length > 0) {
+                headerRow.classList.remove('is-editing');
+                backLink.classList.remove('visible');
+                heading.textContent = 'Wachtlijst - Kies hieruit 1 of meerdere tijdstippen';
                 heading.classList.add('is-waitlist');
             } else {
                 headerRow.classList.remove('is-editing');
                 backLink.classList.remove('visible');
-                heading.textContent = 'Beschikbare tijden';
+                heading.textContent = 'Kies beschikbaar tijdstip';
                 heading.classList.remove('is-waitlist');
             }
 
@@ -1693,13 +1699,13 @@
                     ctaBtn.textContent = 'Bevestigen wachtlijst';
                 } else {
                     noticeWrap.innerHTML = `
-                        <p class="notice-line is-waitlist">Meerdere keuzes mogelijk: we verwittigen je zodra een gekozen uur op ${day.name} ${day.num} vrijkomt.</p>
+                        <p class="notice-line is-waitlist">We verwittigen je zodra een gekozen tijdstip op ${day.name} ${day.num} vrijkomt.</p>
                     `;
                     ctaBtn.disabled = false;
                     ctaBtn.classList.add('is-waitlist-btn');
                     ctaBtn.textContent = wlCount === 1
-                        ? 'Op wachtlijst zetten (1 uur)'
-                        : `Op wachtlijst zetten (${wlCount} uren)`;
+                        ? 'Op wachtlijst zetten (1 tijdstip)'
+                        : `Op wachtlijst zetten (${wlCount} tijdstippen)`;
                 }
                 return;
             }
@@ -1746,7 +1752,7 @@
                         ? 'Alles uitschrijven (1 uur)'
                         : `Alles uitschrijven (${enrolledForDay.length} uren)`;
                 } else {
-                    noticeWrap.innerHTML = `<p class="notice-line">${day.status === 'waitlist' ? 'Kies 1 of meerdere uren voor de wachtlijst.' : 'Kies een beschikbaar tijdstip.'}</p>`;
+                    noticeWrap.innerHTML = '';
                     ctaBtn.disabled = true;
                     ctaBtn.classList.remove('is-waitlist-btn');
                     ctaBtn.textContent = day.status === 'waitlist' ? 'Op wachtlijst zetten' : 'Afspraak bevestigen';
