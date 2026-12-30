@@ -16,6 +16,7 @@
             --waitlist-navy: #1E3A5F;
             --orange: #E0593D;
             --azure: #3DC4E0;
+            --nu-blue: #0284C7;
             --bg-app: #F4F7F9;
             --white: #FFFFFF;
             --slate-500: #64748B;
@@ -25,7 +26,7 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html, body { height: 100%; width: 100%; background-color: #E2E8F0; font-family: var(--font-stack); color: var(--navy); display: flex; justify-content: center; align-items: center; overflow: hidden; }
-        .app-frame { position: relative; width: 100%; max-width: 420px; height: 100dvh; background-color: var(--bg-app); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28); }
+        .app-frame { position: relative; width: 100%; max-width: 430px; height: 100dvh; background-color: var(--bg-app); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28); }
         .app-header { flex: 0 0 54px; background-color: var(--navy); display: flex; align-items: center; justify-content: center; position: relative; padding: 0 16px; }
         .back-btn { position: absolute; left: 10px; width: 36px; height: 36px; border: none; background: transparent; color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
         .back-btn:active { background-color: rgba(255, 255, 255, 0.14); }
@@ -41,24 +42,30 @@
         .mini-tools-group { display: inline-flex; align-items: center; gap: 12px; color: var(--navy); }
         .mini-tool-item { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
         .date-section { flex: 0 0 auto; padding: 8px 0 8px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background-color: var(--bg-app); }
-        .month-header { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; margin-bottom: 8px; }
+        .month-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 12px; margin-bottom: 8px; }
         .month-nav-group { display: flex; align-items: center; gap: 6px; }
         .month-nav-btn { width: 28px; height: 28px; border: none; background: transparent; color: var(--navy); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
         .month-nav-btn:active { background-color: rgba(15, 23, 42, 0.08); }
         .month-label { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; white-space: nowrap; }
+        /* Contextuele Vandaag-pil in de maandbalk: links in de toekomst, rechts in het verleden */
+        .today-jump-pill { position: absolute; top: 50%; transform: translateY(-50%) scale(0.92); height: 26px; padding: 0 10px; border-radius: 9999px; border: 1.5px solid var(--nu-blue); background-color: var(--white); color: var(--nu-blue); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.16); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease; z-index: 5; }
+        .today-jump-pill.is-left { left: 12px; right: auto; }
+        .today-jump-pill.is-right { right: 12px; left: auto; }
+        .today-jump-pill.is-visible { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+        .today-jump-pill:active { background-color: #EBF9FC; transform: translateY(-50%) scale(0.95); }
         .date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 14px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scroll-padding: 14px; }
         .date-strip::-webkit-scrollbar { display: none; }
         .day-pill { flex: 0 0 60px; min-width: 60px; height: 82px; background-color: var(--white); border: 1.5px solid #CBD5E1; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; font-family: inherit; color: var(--navy); transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease; padding: 4px 2px; scroll-snap-align: start; position: relative; }
         .day-pill:active:not(:disabled) { transform: scale(0.96); }
         .day-pill.is-selected { border: 2px solid var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
-        .day-badge { font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--azure); line-height: 1; margin-bottom: 1px; }
         .day-name { font-size: 11px; font-weight: 700; color: var(--slate-500); }
         .day-num { font-size: 19px; font-weight: 800; line-height: 1.05; color: var(--navy); }
         .day-sub { font-size: 9.5px; font-weight: 700; min-height: 14px; display: flex; align-items: center; justify-content: center; color: var(--slate-500); line-height: 1; }
         .day-done-tag { font-size: 9.5px; font-weight: 700; color: var(--navy); line-height: 1.1; margin-top: 2px; }
-        .date-divider { flex: 0 0 28px; min-width: 28px; height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; scroll-snap-align: start; }
-        .date-divider-line { width: 2px; flex: 1; background-color: var(--azure); border-radius: 9999px; }
-        .date-divider-label { font-size: 10px; font-weight: 800; color: var(--azure); background-color: transparent; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 0; line-height: 1; }
+        /* Compacte 28x18px NU-pil bovenaan verticale scheidingslijn */
+        .date-divider { flex: 0 0 28px; min-width: 28px; height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 2px; scroll-snap-align: start; }
+        .date-divider-label { width: 28px; height: 18px; border-radius: 9999px; font-size: 9px; font-weight: 800; color: var(--white); background-color: var(--nu-blue); text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; line-height: 1; margin-bottom: 2px; flex: 0 0 auto; }
+        .date-divider-line { width: 2.5px; flex: 1; background-color: var(--nu-blue); border-radius: 9999px; }
         .day-pill.is-past-empty .day-name, .day-pill.is-past-empty .day-num { color: #94A3B8; }
         .day-pill.is-closed { border: 1.5px solid #CBD5E1; background-color: var(--white); cursor: not-allowed; }
         .day-pill.is-closed .day-name, .day-pill.is-closed .day-num { color: #94A3B8; }
@@ -66,13 +73,14 @@
         .day-pill.is-completed { border: 1.5px solid #CBD5E1; background: repeating-linear-gradient(-45deg, #FFFFFF, #FFFFFF 5px, #F1F5F9 5px, #F1F5F9 10px); }
         .day-pill.is-completed .day-name, .day-pill.is-completed .day-num { color: #94A3B8; }
         .day-pill.is-completed .day-sub { color: #94A3B8; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
-        .day-pill.is-waitlist { border: 2.5px dashed var(--navy); background-color: #F8FAFC; }
-        .day-pill.is-waitlist.is-selected { border: 2.5px dashed var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
-        .day-pill.is-waitlist .day-sub { color: var(--navy); font-size: 9.5px; font-weight: 700; }
+        /* Zwarte 2.5px dashed wachtlijst dag-tegels */
+        .day-pill.is-waitlist { border: 2.5px dashed #0F172A; background-color: #F8FAFC; }
+        .day-pill.is-waitlist.is-selected { border: 2.5px dashed #0F172A; background-color: #F1F5F9; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14); }
+        .day-pill.is-waitlist .day-name, .day-pill.is-waitlist .day-num, .day-pill.is-waitlist .day-sub { color: #0F172A; }
+        .day-pill.is-waitlist .day-sub { font-size: 9.5px; font-weight: 700; }
         .day-pill.is-waitlist-enrolled { border: 2.5px dashed var(--orange); background-color: #FFF7F5; }
         .day-pill.is-waitlist-enrolled.is-selected { border: 2.5px dashed var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
         .day-pill.is-waitlist-enrolled .day-sub { color: var(--orange); font-size: 9.5px; font-weight: 800; letter-spacing: 0; margin-top: 2px; }
-        .day-waitlist-tag { font-size: 8.5px; font-weight: 800; color: var(--orange); line-height: 1.05; margin-top: 1px; white-space: nowrap; }
         .day-pill.is-confirmed { border: 2px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 10px rgba(224, 89, 61, 0.18); }
         .day-pill.is-confirmed .day-sub { color: var(--orange); font-size: 13px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
         .day-pill.is-confirmed.is-selected { border: 2px solid var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
@@ -99,16 +107,17 @@
         .time-pill-sub { font-size: 9px; font-weight: 700; color: var(--slate-500); text-transform: lowercase; margin-top: 1px; }
         .time-pill.is-enrolled .time-pill-sub { color: var(--orange); }
         .empty-prompt { flex: 1; min-height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #CBD5E1; border-radius: 18px; background-color: var(--white); color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.4; text-align: center; padding: 16px; }
-        .confirmed-tab-card { position: relative; margin-top: 8px; background: var(--white); border: 2px solid var(--orange); border-radius: 18px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 6px 18px rgba(224, 89, 61, 0.12); width: 100%; }
+        /* Dynamische gekoppelde tabkaart met auto-hide */
+        .confirmed-tab-card { position: relative; margin-top: 8px; background: var(--white); border: 2px solid var(--orange); border-radius: 18px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 6px 18px rgba(224, 89, 61, 0.12); width: 100%; opacity: 1; transform: translateY(0); transition: opacity 0.2s ease, transform 0.2s ease; }
+        .confirmed-tab-card.is-out-of-view { opacity: 0; transform: translateY(-8px); pointer-events: none; }
         .tab-caret { position: absolute; top: -9px; left: 50%; width: 14px; height: 14px; background: var(--white); border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); transform: translateX(-50%) rotate(45deg); transition: opacity 0.2s ease; pointer-events: none; opacity: 0; }
-        .confirmed-tab-card.is-waitlist-card { border-color: var(--waitlist-navy); box-shadow: 0 6px 18px rgba(30, 58, 95, 0.12); }
-        .confirmed-tab-card.is-waitlist-card .tab-caret { border-top-color: var(--waitlist-navy); border-left-color: var(--waitlist-navy); }
-        .wl-mini-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
-        .wl-mini-pill { padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 800; line-height: 1.2; }
-        .wl-mini-pill.is-active { border: 1.5px dashed var(--orange); background-color: #FFF7F5; color: var(--orange); }
         .confirmed-tab-card.is-waitlist-card { border-color: var(--waitlist-navy); box-shadow: 0 6px 18px rgba(30, 58, 95, 0.14); }
         .confirmed-tab-card.is-waitlist-card .tab-caret { border-top-color: var(--waitlist-navy); border-left-color: var(--waitlist-navy); }
+        .wl-section-label { font-size: 11px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; }
+        .wl-mini-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
+        .wl-mini-pill { padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 800; line-height: 1.2; }
         .wl-mini-pill.is-active, .wl-mini-pill.is-added { background-color: #FFF7F5; color: var(--orange); border: 1.5px solid var(--orange); }
+        .wl-mini-pill.is-removed { background-color: #F1F5F9; color: var(--slate-500); border: 1.5px dashed var(--slate-400); text-decoration: line-through; }
         .detail-card { background-color: var(--white); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
         .detail-time-pill { padding: 6px 20px; border-radius: 9999px; border: 2px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 10px rgba(224, 89, 61, 0.16); color: var(--orange); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
         .detail-time-pill.is-completed { border-color: #CBD5E1; background-color: var(--white); box-shadow: none; color: var(--slate-500); font-size: 17px; }
@@ -187,10 +196,11 @@
         </section>
         <section class="date-section" aria-label="Datumkiezer">
             <div class="month-header">
+                <button type="button" id="today-jump-pill" class="today-jump-pill is-left" onclick="scrollToTodayAnchor()" aria-label="Terug naar vandaag">‹ Vandaag</button>
                 <div class="month-nav-group">
-                    <button type="button" class="month-nav-btn" aria-label="Scroll terug" onclick="scrollDateStrip(-180)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" class="month-nav-btn" aria-label="Vorige maand" onclick="navigateMonth(-1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
                     <span id="month-label" class="month-label">December 2026</span>
-                    <button type="button" class="month-nav-btn" aria-label="Scroll vooruit" onclick="scrollDateStrip(180)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+                    <button type="button" class="month-nav-btn" aria-label="Volgende maand" onclick="navigateMonth(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
                 </div>
             </div>
             <div id="date-strip" class="date-strip"></div>
@@ -231,7 +241,10 @@
             else TIME_SLOTS.push(`${hh}:00`);
         }
         const TODAY_ID = '2026-12-14';
+        const ANCHOR_START_ID = '2026-12-10';
         const MONTH_NAMES = ['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+        const DAY_NAMES_SHORT = ['Zo','Ma','Di','Wo','Do','Vr','Za'];
+
         const DAYS = [
             { id: '2026-11-19', name: 'Do', num: '19', status: 'completed', confirmedTime: '11:00', waitlistSlots: [], details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' } },
             { id: '2026-11-23', name: 'Ma', num: '23', status: 'completed', confirmedTime: '09:20', waitlistSlots: [], details: { location: 'Kapermolen', program: 'Krachttraining', tools: ['Dumbell Small'], partners: '2 pers: Mezelf, KJ' } },
@@ -278,7 +291,106 @@
             { id: '2027-01-19', name: 'Di', num: '19', status: 'open', confirmedTime: null, waitlistSlots: [] },
             { id: '2027-01-20', name: 'Wo', num: '20', status: 'open', confirmedTime: null, waitlistSlots: [] }
         ];
+
+        const generatedPastMonths = new Set(['2026-12', '2026-11']);
+        const generatedFutureMonths = new Set(['2026-12', '2027-01']);
+
+        function formatDayId(y, m, d) {
+            return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        function formatMonthKey(y, m) {
+            return `${y}-${String(m + 1).padStart(2, '0')}`;
+        }
+
+        /* Genereert uitsluitend voltooide sessies (status: 'completed') in eerdere maanden */
+        function prependMonth(year, month) {
+            const key = formatMonthKey(year, month);
+            if (generatedPastMonths.has(key)) return 0;
+            generatedPastMonths.add(key);
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const sampleLocations = ['AquaMotion', 'Kapermolen', 'Sportin Genk'];
+            const samplePrograms = ['Krachttraining', 'Fitness'];
+            const sampleTools = [['Belt'], ['Dumbell Small'], ['HR Sensor'], ['Belt', 'HR Sensor']];
+            const samplePartners = ['1 pers: Alleen (Mezelf)', '2 pers: Mezelf, KJ', '3 pers: Mezelf, KJ, PG'];
+            const sampleTimes = ['09:20', '09:40', '10:00', '10:20', '11:00', '14:00', '15:40'];
+
+            const newDays = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(year, month, d);
+                const dow = dateObj.getDay();
+                /* Enkel realistische trainingsdagen (ma/di/do ritme) */
+                if ((dow === 1 || dow === 2 || dow === 4) && (d % 4 === 1 || d % 4 === 2 || d % 5 === 0)) {
+                    const id = formatDayId(year, month, d);
+                    if (!DAYS.some(existing => existing.id === id)) {
+                        const seed = year + month * 7 + d * 3;
+                        newDays.push({
+                            id,
+                            name: DAY_NAMES_SHORT[dow],
+                            num: String(d),
+                            status: 'completed',
+                            confirmedTime: sampleTimes[seed % sampleTimes.length],
+                            waitlistSlots: [],
+                            details: {
+                                location: sampleLocations[seed % sampleLocations.length],
+                                program: samplePrograms[seed % samplePrograms.length],
+                                tools: sampleTools[seed % sampleTools.length],
+                                partners: samplePartners[seed % samplePartners.length]
+                            }
+                        });
+                    }
+                }
+            }
+            if (newDays.length > 0) {
+                DAYS.unshift(...newDays);
+                DAYS.sort((a, b) => a.id.localeCompare(b.id));
+            }
+            return newDays.length;
+        }
+
+        function appendMonth(year, month) {
+            const key = formatMonthKey(year, month);
+            if (generatedFutureMonths.has(key)) return 0;
+            generatedFutureMonths.add(key);
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const newDays = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const id = formatDayId(year, month, d);
+                if (DAYS.some(existing => existing.id === id)) continue;
+                const dow = new Date(year, month, d).getDay();
+                if (dow === 0) {
+                    newDays.push({ id, name: 'Zo', num: String(d), status: 'closed', confirmedTime: null, waitlistSlots: [] });
+                } else if ((d + month) % 9 === 0) {
+                    newDays.push({ id, name: DAY_NAMES_SHORT[dow], num: String(d), status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] });
+                } else {
+                    const wl = (d % 4 === 0) ? ['09:40', '10:20'] : [];
+                    newDays.push({ id, name: DAY_NAMES_SHORT[dow], num: String(d), status: 'open', confirmedTime: null, waitlistSlots: wl });
+                }
+            }
+            if (newDays.length > 0) {
+                DAYS.push(...newDays);
+                DAYS.sort((a, b) => a.id.localeCompare(b.id));
+            }
+            return newDays.length;
+        }
+
         function formatMonthTitle(dayId) { const [y, m] = dayId.split('-').map(Number); return `${MONTH_NAMES[m - 1]} ${y}`; }
+
+        function getCurrentVisibleYearMonth() {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return { year: 2026, month: 11 };
+            const stripLeft = strip.getBoundingClientRect().left;
+            for (const btn of strip.querySelectorAll('[data-day-id]')) {
+                if (btn.getBoundingClientRect().right > stripLeft + 10) {
+                    const [y, m] = btn.dataset.dayId.split('-').map(Number);
+                    return { year: y, month: m - 1 };
+                }
+            }
+            return { year: 2026, month: 11 };
+        }
+
         function updateMonthLabelFromScroll() {
             const strip = document.getElementById('date-strip');
             const label = document.getElementById('month-label');
@@ -292,6 +404,90 @@
                 }
             }
         }
+
+        /* Toont de Vandaag-pil links van < maand jaar > in de toekomst, en rechts in het verleden */
+        function updateTodayJumpPill() {
+            const strip = document.getElementById('date-strip');
+            const pill = document.getElementById('today-jump-pill');
+            if (!strip || !pill) return;
+            const divider = strip.querySelector('.date-divider');
+            if (!divider) return;
+
+            const stripRect = strip.getBoundingClientRect();
+            const divRect = divider.getBoundingClientRect();
+
+            if (divRect.right < stripRect.left + 8) {
+                /* Gebruiker kijkt in de toekomst -> pil links */
+                pill.classList.remove('is-right');
+                pill.classList.add('is-left', 'is-visible');
+                pill.textContent = '‹ Vandaag';
+            } else if (divRect.left > stripRect.right - 8) {
+                /* Gebruiker kijkt in het verleden -> pil rechts */
+                pill.classList.remove('is-left');
+                pill.classList.add('is-right', 'is-visible');
+                pill.textContent = 'Vandaag ›';
+            } else {
+                /* NU-lijn is in beeld -> verberg pil */
+                pill.classList.remove('is-visible');
+            }
+        }
+
+        function navigateMonth(delta) {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return;
+            const current = getCurrentVisibleYearMonth();
+            const targetDate = new Date(current.year, current.month + delta, 1);
+            const tYear = targetDate.getFullYear();
+            const tMonth = targetDate.getMonth();
+            const key = formatMonthKey(tYear, tMonth);
+
+            if (delta < 0) {
+                const prevScrollWidth = strip.scrollWidth;
+                const prevScrollLeft = strip.scrollLeft;
+                const added = prependMonth(tYear, tMonth);
+                if (added > 0) {
+                    renderDays();
+                    strip.scrollLeft = prevScrollLeft + (strip.scrollWidth - prevScrollWidth);
+                }
+            } else {
+                const added = appendMonth(tYear, tMonth);
+                if (added > 0) renderDays();
+            }
+
+            const firstOfMonth = DAYS.find(d => d.id.startsWith(key));
+            if (firstOfMonth) {
+                requestAnimationFrame(() => {
+                    scrollToDay(firstOfMonth.id, 'start');
+                    updateMonthLabelFromScroll();
+                    updateTodayJumpPill();
+                });
+            }
+        }
+
+        function maybeExtendDateStrip() {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return;
+
+            if (strip.scrollLeft < 220 && DAYS.length > 0) {
+                const [y, m] = DAYS[0].id.split('-').map(Number);
+                const prevDate = new Date(y, m - 2, 1);
+                const prevScrollWidth = strip.scrollWidth;
+                const prevScrollLeft = strip.scrollLeft;
+                if (prependMonth(prevDate.getFullYear(), prevDate.getMonth()) > 0) {
+                    renderDays();
+                    strip.scrollLeft = prevScrollLeft + (strip.scrollWidth - prevScrollWidth);
+                }
+            }
+
+            if (strip.scrollWidth - (strip.scrollLeft + strip.clientWidth) < 220 && DAYS.length > 0) {
+                const [y, m] = DAYS[DAYS.length - 1].id.split('-').map(Number);
+                const nextDate = new Date(y, m, 1);
+                if (appendMonth(nextDate.getFullYear(), nextDate.getMonth()) > 0) {
+                    renderDays();
+                }
+            }
+        }
+
         function updateConfirmedTabPointer() {
             const card = document.getElementById('confirmed-tab-card');
             const activeTab = state.lastConfirmedBooking || state.lastWaitlistAction;
@@ -300,30 +496,73 @@
             const strip = document.getElementById('date-strip');
             if (!caret || !strip) return;
             const targetBtn = strip.querySelector(`[data-day-id="${activeTab.dayId}"]`);
-            if (!targetBtn) { caret.style.opacity = '0'; return; }
+            if (!targetBtn) {
+                caret.style.opacity = '0';
+                card.classList.add('is-out-of-view');
+                return;
+            }
             const btnRect = targetBtn.getBoundingClientRect();
             const stripRect = strip.getBoundingClientRect();
-            const isVisible = btnRect.right > stripRect.left && btnRect.left < stripRect.right;
-            if (!isVisible) { caret.style.opacity = '0'; return; }
+            const center = btnRect.left + btnRect.width / 2;
+            const isVisible = center > stripRect.left + 4 && center < stripRect.right - 4;
+            if (!isVisible) {
+                caret.style.opacity = '0';
+                card.classList.add('is-out-of-view');
+                return;
+            }
+            card.classList.remove('is-out-of-view');
             const cardRect = card.getBoundingClientRect();
-            const rawCenter = (btnRect.left + btnRect.width / 2) - cardRect.left;
+            const rawCenter = center - cardRect.left;
             const clampedLeft = Math.max(22, Math.min(cardRect.width - 22, rawCenter));
             caret.style.left = `${clampedLeft}px`;
             caret.style.opacity = '1';
         }
-        const state = { location: null, program: 'Krachttraining', tools: ['Belt', 'Dumbell Small', 'HR Sensor'], partners: '3 pers: Mezelf, KJ, PG', selectedDayId: null, selectedTime: null, selectedWaitlistTimes: [], pendingRemoveWaitlistTimes: [], enrolledWaitlist: {}, isEditingConfirmed: false, lastConfirmedBooking: null, lastWaitlistAction: null };
+
+        const state = {
+            location: null,
+            program: 'Krachttraining',
+            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
+            partners: '3 pers: Mezelf, KJ, PG',
+            selectedDayId: null,
+            selectedTime: null,
+            selectedWaitlistTimes: [],
+            pendingRemoveWaitlistTimes: [],
+            enrolledWaitlist: {},
+            isEditingConfirmed: false,
+            lastConfirmedBooking: null,
+            lastWaitlistAction: null
+        };
+
         function getDay(dayId) { return DAYS.find(d => d.id === dayId) || null; }
         function isWaitlistSlot(day, slot) { return day && (day.status === 'waitlist' || (Array.isArray(day.waitlistSlots) && day.waitlistSlots.includes(slot))); }
         function isEnrolledWaitlist(dayId, slot) { return (state.enrolledWaitlist[dayId] || []).includes(slot); }
-        function scrollDateStrip(amount) { const strip = document.getElementById('date-strip'); if (strip) strip.scrollBy({ left: amount, behavior: 'smooth' }); }
+
         function scrollToDay(dayId, align = 'start') {
             const strip = document.getElementById('date-strip');
             if (!strip) return;
             const target = strip.querySelector(`[data-day-id="${dayId}"]`);
             if (!target) return;
-            const offset = target.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (align === 'start' ? 36 : 0);
+            const offset = target.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (align === 'start' ? 14 : 0);
             strip.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
         }
+
+        function scrollToTodayAnchor() {
+            scrollToDay(ANCHOR_START_ID, 'start');
+        }
+
+        function keepDayInView(dayId) {
+            const strip = document.getElementById('date-strip');
+            if (!strip) return;
+            const target = strip.querySelector(`[data-day-id="${dayId}"]`);
+            if (!target) return;
+            const stripRect = strip.getBoundingClientRect();
+            const btnRect = target.getBoundingClientRect();
+            if (btnRect.left < stripRect.left + 12 || btnRect.right > stripRect.right - 12) {
+                const offset = btnRect.left - stripRect.left + strip.scrollLeft - (strip.clientWidth / 2 - btnRect.width / 2);
+                strip.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+            }
+        }
+
         let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -333,6 +572,7 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
         }
+
         function renderSettings() {
             const hasLoc = Boolean(state.location);
             document.getElementById('icon-location').classList.toggle('is-selected', hasLoc);
@@ -359,18 +599,19 @@
             document.getElementById('pill-partners').classList.toggle('is-selected', hasPartners);
             document.getElementById('label-partners').textContent = state.partners || 'Alleen (Mezelf)';
         }
+
         function openSelector(type) {
             const labels = { location: 'Locatiescherm', program: 'Trainingsprogrammascherm', tools: 'Trainingstoolsscherm', partners: 'Trainingspartnersscherm' };
             showToast(`${labels[type] || 'Keuzescherm'} wordt later uitgewerkt`);
         }
+
         function renderDays() {
             const strip = document.getElementById('date-strip');
             strip.innerHTML = DAYS.map(day => {
                 const isSelected = state.selectedDayId === day.id;
                 const isToday = day.id === TODAY_ID;
                 const classes = ['day-pill'];
-                let topBadge = isToday ? '<span class="day-badge">Vandaag</span>' : '';
-                let subText = '', doneTag = '', waitlistTag = '';
+                let subText = '', doneTag = '';
                 const isDisabled = day.status === 'closed' || day.status === 'past-empty';
                 const waitlistedForDay = state.enrolledWaitlist[day.id] || [];
                 if (day.status === 'closed') { classes.push('is-closed'); subText = 'Gesloten'; }
@@ -380,10 +621,11 @@
                 else if (day.status === 'waitlist') { classes.push('is-waitlist'); if (waitlistedForDay.length > 0) { classes.push('is-waitlist-enrolled'); subText = 'Wachtend'; } else subText = 'Wachtlijst'; }
                 else if (waitlistedForDay.length > 0) { classes.push('is-waitlist-enrolled'); subText = 'Wachtend'; }
                 if (isSelected) classes.push('is-selected');
-                const dividerHtml = isToday ? `<div class="date-divider" aria-hidden="true"><span class="date-divider-line"></span><span class="date-divider-label">Nu</span><span class="date-divider-line"></span></div>` : '';
-                return `${dividerHtml}<button type="button" data-day-id="${day.id}" class="${classes.join(' ')}" ${isDisabled ? 'disabled' : ''} onclick="selectDay('${day.id}')">${topBadge}<span class="day-name">${day.name}</span><span class="day-num">${day.num}</span><span class="day-sub">${subText}</span>${doneTag}${waitlistTag}</button>`;
+                const dividerHtml = isToday ? `<div class="date-divider" aria-hidden="true"><span class="date-divider-label">NU</span><span class="date-divider-line"></span></div>` : '';
+                return `${dividerHtml}<button type="button" data-day-id="${day.id}" class="${classes.join(' ')}" ${isDisabled ? 'disabled' : ''} onclick="selectDay('${day.id}')"><span class="day-name">${day.name}</span><span class="day-num">${day.num}</span><span class="day-sub">${subText}</span>${doneTag}</button>`;
             }).join('');
         }
+
         function selectDay(dayId) {
             const day = getDay(dayId);
             if (!day || day.status === 'closed' || day.status === 'past-empty') return;
@@ -395,6 +637,7 @@
             document.getElementById('time-scroll-box').scrollTop = 0;
             renderAll();
         }
+
         function selectTime(slot) {
             const day = getDay(state.selectedDayId); if (!day) return;
             const isWl = isWaitlistSlot(day, slot), isEnrolled = isEnrolledWaitlist(day.id, slot);
@@ -414,29 +657,37 @@
             state.selectedTime = state.selectedTime === slot ? null : slot;
             renderTimes(); renderFooter();
         }
+
         function startEditingConfirmed() {
             const day = getDay(state.selectedDayId); if (!day || day.status !== 'confirmed') return;
             state.isEditingConfirmed = true; state.selectedTime = day.confirmedTime;
             document.getElementById('time-scroll-box').scrollTop = 0; renderTimes(); renderFooter();
         }
+
         function cancelEditingConfirmed() {
             const day = getDay(state.selectedDayId); if (!day) return;
             state.isEditingConfirmed = false; state.selectedTime = day.status === 'confirmed' ? day.confirmedTime : null;
             renderTimes(); renderFooter();
         }
+
         function openCancelModal() {
             const day = getDay(state.selectedDayId); if (!day || day.status !== 'confirmed') return;
             document.getElementById('cancel-modal-text').textContent = `Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend. Wil je de afspraak op ${day.name} ${day.num} om ${day.confirmedTime} annuleren?`;
             document.getElementById('cancel-modal').classList.add('visible');
         }
+
         function closeCancelModal() { document.getElementById('cancel-modal').classList.remove('visible'); }
+
         function confirmCancellation() {
             const day = getDay(state.selectedDayId); closeCancelModal();
             if (!day || day.status !== 'confirmed') return;
             const oldTime = day.confirmedTime; day.status = 'open'; day.confirmedTime = null;
             state.isEditingConfirmed = false; state.selectedDayId = null; state.selectedTime = null;
-            showToast(`Afspraak geannuleerd (${day.name} ${day.num} om ${oldTime})`); renderAll();
+            showToast(`Afspraak geannuleerd (${day.name} ${day.num} om ${oldTime})`);
+            renderAll();
+            requestAnimationFrame(() => keepDayInView(day.id));
         }
+
         function renderTimes() {
             const headerRow = document.getElementById('times-header-row'), heading = document.getElementById('times-heading'), backLink = document.getElementById('back-to-detail-btn'), scrollBox = document.getElementById('time-scroll-box'), emptyPrompt = document.getElementById('empty-prompt'), confirmedTabCard = document.getElementById('confirmed-tab-card'), detailCard = document.getElementById('detail-card'), grid = document.getElementById('time-grid');
             if (!state.selectedDayId) {
@@ -477,7 +728,7 @@
                 }
                 return;
             }
-            confirmedTabCard.classList.remove('is-waitlist-card');
+            confirmedTabCard.classList.remove('is-waitlist-card', 'is-out-of-view');
             confirmedTabCard.style.display = 'none';
             const day = getDay(state.selectedDayId);
             const isEditing = day.status === 'confirmed' && state.isEditingConfirmed;
@@ -505,12 +756,13 @@
                 return `<button type="button" class="${classes.join(' ')}" onclick="selectTime('${slot}')"><span>${slot}</span>${sub ? `<span class="time-pill-sub">${sub}</span>` : ''}</button>`;
             }).join('');
         }
+
         function renderFooter() {
             const noticeWrap = document.getElementById('notice-wrap'), ctaBtn = document.getElementById('cta-btn');
             ctaBtn.classList.remove('is-hidden-slot');
             if (!state.selectedDayId) { noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden.</p>`; ctaBtn.disabled = true; ctaBtn.classList.remove('is-waitlist-btn'); ctaBtn.classList.add('is-hidden-slot'); ctaBtn.textContent = 'Afspraak bevestigen'; return; }
             const day = getDay(state.selectedDayId), enrolledForDay = state.enrolledWaitlist[day.id] || [];
-            if (day.status === 'completed') { noticeWrap.innerHTML = `<p class="notice-line">Deze training is voltooid op ${day.name} ${day.num} dec om ${day.confirmedTime}.</p>`; ctaBtn.disabled = true; ctaBtn.classList.add('is-hidden-slot'); return; }
+            if (day.status === 'completed') { noticeWrap.innerHTML = `<p class="notice-line">Deze training is voltooid op ${day.name} ${day.num} om ${day.confirmedTime}.</p>`; ctaBtn.disabled = true; ctaBtn.classList.add('is-hidden-slot'); return; }
             if (day.status === 'confirmed' && !state.isEditingConfirmed) { noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend.</p>`; ctaBtn.disabled = true; ctaBtn.classList.add('is-hidden-slot'); return; }
             if (day.status === 'confirmed' && state.isEditingConfirmed) {
                 const isSameTime = !state.selectedTime || state.selectedTime === day.confirmedTime;
@@ -520,19 +772,20 @@
             if (state.selectedWaitlistTimes.length > 0 || state.pendingRemoveWaitlistTimes.length > 0) {
                 const added = state.selectedWaitlistTimes.length, removed = state.pendingRemoveWaitlistTimes.length;
                 ctaBtn.disabled = false; ctaBtn.classList.add('is-waitlist-btn');
-                if (added > 0 && removed === 0) { noticeWrap.innerHTML = `<p class="notice-line is-waitlist">We verwittigen je zodra een gekozen tijdstip op ${day.name} ${day.num} vrijkomt.</p>`; ctaBtn.textContent = added === 1 ? 'Op wachtlijst zetten (1 tijdstip)' : `Op wachtlijst zetten (${added} tijdstippen)`; }
-                else if (removed > 0 && added === 0) { noticeWrap.innerHTML = `<p class="notice-line is-waitlist">Je wordt uitgeschreven voor de aangeduide tijdstippen op ${day.name} ${day.num}.</p>`; ctaBtn.textContent = removed === 1 ? 'Uitschrijven (1 tijdstip)' : `Uitschrijven (${removed} tijdstippen)`; }
-                else { noticeWrap.innerHTML = `<p class="notice-line is-waitlist">We werken je wachtlijst voor ${day.name} ${day.num} bij.</p>`; ctaBtn.textContent = 'Wachtlijst bijwerken'; }
+                if (added > 0 && removed === 0) { noticeWrap.innerHTML = `<p class="notice-line">We verwittigen je zodra een gekozen tijdstip op ${day.name} ${day.num} vrijkomt.</p>`; ctaBtn.textContent = added === 1 ? 'Op wachtlijst zetten (1 tijdstip)' : `Op wachtlijst zetten (${added} tijdstippen)`; }
+                else if (removed > 0 && added === 0) { noticeWrap.innerHTML = `<p class="notice-line">Je wordt uitgeschreven voor de aangeduide tijdstippen op ${day.name} ${day.num}.</p>`; ctaBtn.textContent = removed === 1 ? 'Uitschrijven (1 tijdstip)' : `Uitschrijven (${removed} tijdstippen)`; }
+                else { noticeWrap.innerHTML = `<p class="notice-line">We werken je wachtlijst voor ${day.name} ${day.num} bij.</p>`; ctaBtn.textContent = 'Wachtlijst bijwerken'; }
                 return;
             }
             if (!state.selectedTime) {
-                if (enrolledForDay.length > 0) { noticeWrap.innerHTML = `<p class="notice-line is-waitlist">Je staat wachtend voor ${enrolledForDay.length === 1 ? '1 tijdstip' : `${enrolledForDay.length} tijdstippen`} op ${day.name} ${day.num}. Tik op een oranje tijdstip om uit te schrijven.</p>`; ctaBtn.disabled = false; ctaBtn.classList.add('is-waitlist-btn'); ctaBtn.textContent = enrolledForDay.length === 1 ? 'Alles uitschrijven (1 tijdstip)' : `Alles uitschrijven (${enrolledForDay.length} tijdstippen)`; }
+                if (enrolledForDay.length > 0) { noticeWrap.innerHTML = `<p class="notice-line">Je staat wachtend voor ${enrolledForDay.length === 1 ? '1 tijdstip' : `${enrolledForDay.length} tijdstippen`} op ${day.name} ${day.num}. Tik op een oranje tijdstip om uit te schrijven.</p>`; ctaBtn.disabled = false; ctaBtn.classList.add('is-waitlist-btn'); ctaBtn.textContent = enrolledForDay.length === 1 ? 'Alles uitschrijven (1 tijdstip)' : `Alles uitschrijven (${enrolledForDay.length} tijdstippen)`; }
                 else { noticeWrap.innerHTML = ''; ctaBtn.disabled = true; ctaBtn.classList.remove('is-waitlist-btn'); ctaBtn.classList.add('is-hidden-slot'); ctaBtn.textContent = day.status === 'waitlist' ? 'Op wachtlijst zetten' : 'Afspraak bevestigen'; }
                 return;
             }
             noticeWrap.innerHTML = `<p class="notice-line">Afspraken moeten minimum 8u op voorhand geannuleerd worden. Zoniet dan wordt deze beurt aangerekend.</p>`;
             ctaBtn.disabled = false; ctaBtn.classList.remove('is-waitlist-btn'); ctaBtn.textContent = 'Afspraak bevestigen';
         }
+
         function handleCtaClick() {
             if (!state.selectedDayId) return; const day = getDay(state.selectedDayId); if (!day) return;
             if (day.status === 'confirmed' && state.isEditingConfirmed && (!state.selectedTime || state.selectedTime === day.confirmedTime)) { cancelEditingConfirmed(); showToast(`Afspraak behouden om ${day.confirmedTime}`); return; }
@@ -559,7 +812,9 @@
                 if (removed.length > 0 && added.length === 0) showToast(removed.length === 1 ? `Uitgeschreven van wachtlijst (${day.name} ${day.num} om ${removed[0]})` : `${removed.length} uren uitgeschreven van wachtlijst`);
                 else if (removed.length > 0 && added.length > 0) showToast(`Wachtlijst bijgewerkt voor ${day.name} ${day.num}`);
                 else showToast(added.length === 1 ? `Op wachtlijst gezet: ${day.name} ${day.num} om ${added[0]}` : `${added.length} uren op wachtlijst gezet voor ${day.name} ${day.num}`);
-                renderAll(); return;
+                renderAll();
+                requestAnimationFrame(() => keepDayInView(day.id));
+                return;
             }
             const enrolledForDay = state.enrolledWaitlist[day.id] || [];
             if (!state.selectedTime && enrolledForDay.length > 0) {
@@ -578,7 +833,9 @@
                 };
                 state.selectedDayId = null;
                 showToast(count === 1 ? `Uitgeschreven van wachtlijst (${day.name} ${day.num})` : `Alle ${count} uren uitgeschreven van wachtlijst`);
-                renderAll(); return;
+                renderAll();
+                requestAnimationFrame(() => keepDayInView(day.id));
+                return;
             }
             const slot = state.selectedTime; if (!slot) return;
             if (isWaitlistSlot(day, slot)) {
@@ -598,7 +855,9 @@
                 };
                 state.selectedDayId = null; state.selectedTime = null;
                 showToast(`Op wachtlijst gezet: ${day.name} ${day.num} om ${slot}`);
-                renderAll(); return;
+                renderAll();
+                requestAnimationFrame(() => keepDayInView(day.id));
+                return;
             }
             const wasEditing = day.status === 'confirmed' && state.isEditingConfirmed;
             day.status = 'confirmed'; day.confirmedTime = slot;
@@ -607,14 +866,31 @@
             state.isEditingConfirmed = false; state.selectedDayId = null; state.selectedTime = null; state.selectedWaitlistTimes = []; state.pendingRemoveWaitlistTimes = [];
             showToast(wasEditing ? `Gewijzigd naar ${day.name} ${day.num} om ${slot}` : `Afspraak bevestigd: ${day.name} ${day.num} om ${slot}`);
             renderAll();
+            requestAnimationFrame(() => keepDayInView(day.id));
         }
+
         function renderAll() { renderSettings(); renderDays(); renderTimes(); renderFooter(); }
+
         window.onload = function () {
             renderAll();
             const strip = document.getElementById('date-strip');
-            if (strip) strip.addEventListener('scroll', () => { updateMonthLabelFromScroll(); updateConfirmedTabPointer(); }, { passive: true });
-            window.addEventListener('resize', updateConfirmedTabPointer);
-            setTimeout(() => { scrollToDay(TODAY_ID, 'start'); updateMonthLabelFromScroll(); }, 60);
+            if (strip) {
+                strip.addEventListener('scroll', () => {
+                    maybeExtendDateStrip();
+                    updateMonthLabelFromScroll();
+                    updateTodayJumpPill();
+                    updateConfirmedTabPointer();
+                }, { passive: true });
+            }
+            window.addEventListener('resize', () => {
+                updateTodayJumpPill();
+                updateConfirmedTabPointer();
+            });
+            setTimeout(() => {
+                scrollToDay(ANCHOR_START_ID, 'start');
+                updateMonthLabelFromScroll();
+                updateTodayJumpPill();
+            }, 60);
         };
     </script>
 </body>
