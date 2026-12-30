@@ -199,7 +199,7 @@
                 <button type="button" id="today-jump-pill" class="today-jump-pill is-left" onclick="scrollToTodayAnchor()" aria-label="Terug naar vandaag">‹ Vandaag</button>
                 <div class="month-nav-group">
                     <button type="button" class="month-nav-btn" aria-label="Vorige maand" onclick="navigateMonth(-1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-                    <span id="month-label" class="month-label">December 2026</span>
+                    <span id="month-label" class="month-label"></span>
                     <button type="button" class="month-nav-btn" aria-label="Volgende maand" onclick="navigateMonth(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
                 </div>
             </div>
@@ -320,7 +320,6 @@
                 const dateObj = new Date(year, month, d);
                 if (dateObj >= todayMidnight) continue;
                 const dow = dateObj.getDay();
-                /* Enkel realistische trainingsdagen (ma/di/do ritme) */
                 if ((dow === 1 || dow === 2 || dow === 4) && (d % 4 === 1 || d % 4 === 2 || d % 5 === 0)) {
                     const id = formatDayId(year, month, d);
                     if (!DAYS.some(existing => existing.id === id)) {
@@ -356,6 +355,21 @@
             }
             return newDays.length;
         }
+
+        const state = {
+            location: null,
+            program: 'Krachttraining',
+            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
+            partners: '3 pers: Mezelf, KJ, PG',
+            selectedDayId: null,
+            selectedTime: null,
+            selectedWaitlistTimes: [],
+            pendingRemoveWaitlistTimes: [],
+            enrolledWaitlist: {},
+            isEditingConfirmed: false,
+            lastConfirmedBooking: null,
+            lastWaitlistAction: null
+        };
 
         /* Bouwt de volledige initiële tijdlijn dynamisch rond de werkelijke dag van vandaag */
         function initializeTimelineForToday() {
@@ -397,7 +411,7 @@
                 }
             }
 
-            /* Zorg ervoor dat er altijd minstens één recente voltooide sessie vlak voor de NU-lijn staat */
+            /* Zorg ervoor dat er altijd één recente voltooide sessie vlak voor de NU-lijn staat */
             if (!lastCompletedBeforeToday) {
                 const recent = [...DAYS].filter(d => d.id < TODAY_ID && d.status === 'completed').pop();
                 if (recent) {
@@ -415,13 +429,19 @@
 
             DAYS.sort((a, b) => a.id.localeCompare(b.id));
             ANCHOR_START_ID = lastCompletedBeforeToday || TODAY_ID;
+
+            /* Selecteer vandaag standaard als het een open dag is */
+            const todayDay = DAYS.find(d => d.id === TODAY_ID);
+            if (todayDay && todayDay.status === 'open') {
+                state.selectedDayId = TODAY_ID;
+                state.selectedTime = null;
+            }
         }
 
         /* Controleert of er een nieuwe dag is aangebroken (middernacht of bij hervatten van de app) */
         function checkDateRollover(showNotice = true) {
             const realTodayKey = getDateKey(new Date());
             if (realTodayKey !== activeDateKey) {
-                initializeTimelineForToday();
                 state.selectedDayId = null;
                 state.selectedTime = null;
                 state.selectedWaitlistTimes = [];
@@ -429,9 +449,10 @@
                 state.isEditingConfirmed = false;
                 state.lastConfirmedBooking = null;
                 state.lastWaitlistAction = null;
+                initializeTimelineForToday();
                 renderAll();
                 requestAnimationFrame(() => {
-                    scrollToDay(ANCHOR_START_ID, 'start');
+                    scrollToDay(ANCHOR_START_ID, 'start', true);
                     updateMonthLabelFromScroll();
                     updateTodayJumpPill();
                     updateConfirmedTabPointer();
@@ -451,7 +472,10 @@
             }, msUntilMidnight);
         }
 
-        function formatMonthTitle(dayId) { const [y, m] = dayId.split('-').map(Number); return `${MONTH_NAMES[m - 1]} ${y}`; }
+        function formatMonthTitle(dayId) {
+            const [y, m] = dayId.split('-').map(Number);
+            return `${MONTH_NAMES[m - 1]} ${y}`;
+        }
 
         function getCurrentVisibleYearMonth() {
             const strip = document.getElementById('date-strip');
@@ -465,98 +489,6 @@
                 }
             }
             return { year: now.getFullYear(), month: now.getMonth() };
-        }
-
-        function formatMonthKey(y, m) {
-            return `${y}-${String(m + 1).padStart(2, '0')}`;
-        }
-
-        /* Genereert uitsluitend voltooide sessies (status: 'completed') in eerdere maanden */
-        function prependMonth(year, month) {
-            const key = formatMonthKey(year, month);
-            if (generatedPastMonths.has(key)) return 0;
-            generatedPastMonths.add(key);
-
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            const sampleLocations = ['AquaMotion', 'Kapermolen', 'Sportin Genk'];
-            const samplePrograms = ['Krachttraining', 'Fitness'];
-            const sampleTools = [['Belt'], ['Dumbell Small'], ['HR Sensor'], ['Belt', 'HR Sensor']];
-            const samplePartners = ['1 pers: Alleen (Mezelf)', '2 pers: Mezelf, KJ', '3 pers: Mezelf, KJ, PG'];
-            const sampleTimes = ['09:20', '09:40', '10:00', '10:20', '11:00', '14:00', '15:40'];
-
-            const newDays = [];
-            for (let d = 1; d <= daysInMonth; d++) {
-                const dateObj = new Date(year, month, d);
-                const dow = dateObj.getDay();
-                /* Enkel realistische trainingsdagen (ma/di/do ritme) */
-                if ((dow === 1 || dow === 2 || dow === 4) && (d % 4 === 1 || d % 4 === 2 || d % 5 === 0)) {
-                    const id = formatDayId(year, month, d);
-                    if (!DAYS.some(existing => existing.id === id)) {
-                        const seed = year + month * 7 + d * 3;
-                        newDays.push({
-                            id,
-                            name: DAY_NAMES_SHORT[dow],
-                            num: String(d),
-                            status: 'completed',
-                            confirmedTime: sampleTimes[seed % sampleTimes.length],
-                            waitlistSlots: [],
-                            details: {
-                                location: sampleLocations[seed % sampleLocations.length],
-                                program: samplePrograms[seed % samplePrograms.length],
-                                tools: sampleTools[seed % sampleTools.length],
-                                partners: samplePartners[seed % samplePartners.length]
-                            }
-                        });
-                    }
-                }
-            }
-            if (newDays.length > 0) {
-                DAYS.unshift(...newDays);
-                DAYS.sort((a, b) => a.id.localeCompare(b.id));
-            }
-            return newDays.length;
-        }
-
-        function appendMonth(year, month) {
-            const key = formatMonthKey(year, month);
-            if (generatedFutureMonths.has(key)) return 0;
-            generatedFutureMonths.add(key);
-
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            const newDays = [];
-            for (let d = 1; d <= daysInMonth; d++) {
-                const id = formatDayId(year, month, d);
-                if (DAYS.some(existing => existing.id === id)) continue;
-                const dow = new Date(year, month, d).getDay();
-                if (dow === 0) {
-                    newDays.push({ id, name: 'Zo', num: String(d), status: 'closed', confirmedTime: null, waitlistSlots: [] });
-                } else if ((d + month) % 9 === 0) {
-                    newDays.push({ id, name: DAY_NAMES_SHORT[dow], num: String(d), status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] });
-                } else {
-                    const wl = (d % 4 === 0) ? ['09:40', '10:20'] : [];
-                    newDays.push({ id, name: DAY_NAMES_SHORT[dow], num: String(d), status: 'open', confirmedTime: null, waitlistSlots: wl });
-                }
-            }
-            if (newDays.length > 0) {
-                DAYS.push(...newDays);
-                DAYS.sort((a, b) => a.id.localeCompare(b.id));
-            }
-            return newDays.length;
-        }
-
-        function formatMonthTitle(dayId) { const [y, m] = dayId.split('-').map(Number); return `${MONTH_NAMES[m - 1]} ${y}`; }
-
-        function getCurrentVisibleYearMonth() {
-            const strip = document.getElementById('date-strip');
-            if (!strip) return { year: 2026, month: 11 };
-            const stripLeft = strip.getBoundingClientRect().left;
-            for (const btn of strip.querySelectorAll('[data-day-id]')) {
-                if (btn.getBoundingClientRect().right > stripLeft + 10) {
-                    const [y, m] = btn.dataset.dayId.split('-').map(Number);
-                    return { year: y, month: m - 1 };
-                }
-            }
-            return { year: 2026, month: 11 };
         }
 
         function updateMonthLabelFromScroll() {
@@ -686,36 +618,21 @@
             caret.style.opacity = '1';
         }
 
-        const state = {
-            location: null,
-            program: 'Krachttraining',
-            tools: ['Belt', 'Dumbell Small', 'HR Sensor'],
-            partners: '3 pers: Mezelf, KJ, PG',
-            selectedDayId: null,
-            selectedTime: null,
-            selectedWaitlistTimes: [],
-            pendingRemoveWaitlistTimes: [],
-            enrolledWaitlist: {},
-            isEditingConfirmed: false,
-            lastConfirmedBooking: null,
-            lastWaitlistAction: null
-        };
-
         function getDay(dayId) { return DAYS.find(d => d.id === dayId) || null; }
         function isWaitlistSlot(day, slot) { return day && (day.status === 'waitlist' || (Array.isArray(day.waitlistSlots) && day.waitlistSlots.includes(slot))); }
         function isEnrolledWaitlist(dayId, slot) { return (state.enrolledWaitlist[dayId] || []).includes(slot); }
 
-        function scrollToDay(dayId, align = 'start') {
+        function scrollToDay(dayId, align = 'start', instant = false) {
             const strip = document.getElementById('date-strip');
             if (!strip) return;
             const target = strip.querySelector(`[data-day-id="${dayId}"]`);
             if (!target) return;
             const offset = target.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (align === 'start' ? 14 : 0);
-            strip.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+            strip.scrollTo({ left: Math.max(0, offset), behavior: instant ? 'auto' : 'smooth' });
         }
 
         function scrollToTodayAnchor() {
-            scrollToDay(ANCHOR_START_ID, 'start');
+            scrollToDay(ANCHOR_START_ID, 'start', false);
         }
 
         function keepDayInView(dayId) {
@@ -1066,11 +983,11 @@
                 updateTodayJumpPill();
                 updateConfirmedTabPointer();
             });
-            setTimeout(() => {
-                scrollToDay(ANCHOR_START_ID, 'start');
+            requestAnimationFrame(() => {
+                scrollToDay(ANCHOR_START_ID, 'start', true);
                 updateMonthLabelFromScroll();
                 updateTodayJumpPill();
-            }, 60);
+            });
         };
     </script>
 </body>
