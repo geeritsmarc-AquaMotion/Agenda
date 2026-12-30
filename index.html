@@ -240,63 +240,231 @@
             if (h < 20) TIME_SLOTS.push(`${hh}:00`, `${hh}:20`, `${hh}:40`);
             else TIME_SLOTS.push(`${hh}:00`);
         }
-        const TODAY_ID = '2026-12-14';
-        const ANCHOR_START_ID = '2026-12-10';
+
         const MONTH_NAMES = ['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
         const DAY_NAMES_SHORT = ['Zo','Ma','Di','Wo','Do','Vr','Za'];
 
-        const DAYS = [
-            { id: '2026-11-19', name: 'Do', num: '19', status: 'completed', confirmedTime: '11:00', waitlistSlots: [], details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' } },
-            { id: '2026-11-23', name: 'Ma', num: '23', status: 'completed', confirmedTime: '09:20', waitlistSlots: [], details: { location: 'Kapermolen', program: 'Krachttraining', tools: ['Dumbell Small'], partners: '2 pers: Mezelf, KJ' } },
-            { id: '2026-11-26', name: 'Do', num: '26', status: 'completed', confirmedTime: '15:40', waitlistSlots: [], details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' } },
-            { id: '2026-11-30', name: 'Ma', num: '30', status: 'completed', confirmedTime: '10:00', waitlistSlots: [], details: { location: 'Sportin Genk', program: 'Fitness', tools: ['Belt', 'HR Sensor'], partners: '1 pers: Alleen (Mezelf)' } },
-            { id: '2026-12-03', name: 'Do', num: '3', status: 'completed', confirmedTime: '09:40', waitlistSlots: [], details: { location: 'AquaMotion', program: 'Fitness', tools: ['Belt'], partners: '1 pers: Alleen (Mezelf)' } },
-            { id: '2026-12-08', name: 'Di', num: '8', status: 'completed', confirmedTime: '10:20', waitlistSlots: [], details: { location: 'Kapermolen', program: 'Krachttraining', tools: ['Dumbell Small'], partners: '2 pers: Mezelf, KJ' } },
-            { id: '2026-12-10', name: 'Do', num: '10', status: 'completed', confirmedTime: '14:00', waitlistSlots: [], details: { location: 'AquaMotion', program: 'Krachttraining', tools: ['HR Sensor'], partners: '3 pers: Mezelf, KJ, PG' } },
-            { id: '2026-12-14', name: 'Ma', num: '14', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-15', name: 'Di', num: '15', status: 'open', confirmedTime: null, waitlistSlots: ['10:40', '11:20', '12:00'] },
-            { id: '2026-12-16', name: 'Wo', num: '16', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '10:00', '11:00'] },
-            { id: '2026-12-17', name: 'Do', num: '17', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
-            { id: '2026-12-18', name: 'Vr', num: '18', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-20', name: 'Zo', num: '20', status: 'closed', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-21', name: 'Ma', num: '21', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-22', name: 'Di', num: '22', status: 'open', confirmedTime: null, waitlistSlots: ['09:40', '10:20'] },
-            { id: '2026-12-23', name: 'Wo', num: '23', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-24', name: 'Do', num: '24', status: 'open', confirmedTime: null, waitlistSlots: ['11:00', '11:20'] },
-            { id: '2026-12-25', name: 'Vr', num: '25', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-26', name: 'Za', num: '26', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-27', name: 'Zo', num: '27', status: 'closed', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-28', name: 'Ma', num: '28', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-29', name: 'Di', num: '29', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
-            { id: '2026-12-30', name: 'Wo', num: '30', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2026-12-31', name: 'Do', num: '31', status: 'open', confirmedTime: null, waitlistSlots: ['14:00', '14:20'] },
-            { id: '2027-01-01', name: 'Vr', num: '1', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-02', name: 'Za', num: '2', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-03', name: 'Zo', num: '3', status: 'closed', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-04', name: 'Ma', num: '4', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-05', name: 'Di', num: '5', status: 'open', confirmedTime: null, waitlistSlots: ['10:00', '10:20'] },
-            { id: '2027-01-06', name: 'Wo', num: '6', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-07', name: 'Do', num: '7', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-08', name: 'Vr', num: '8', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-09', name: 'Za', num: '9', status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] },
-            { id: '2027-01-10', name: 'Zo', num: '10', status: 'closed', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-11', name: 'Ma', num: '11', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-12', name: 'Di', num: '12', status: 'open', confirmedTime: null, waitlistSlots: ['09:20', '09:40'] },
-            { id: '2027-01-13', name: 'Wo', num: '13', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-14', name: 'Do', num: '14', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-15', name: 'Vr', num: '15', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-16', name: 'Za', num: '16', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-17', name: 'Zo', num: '17', status: 'closed', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-18', name: 'Ma', num: '18', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-19', name: 'Di', num: '19', status: 'open', confirmedTime: null, waitlistSlots: [] },
-            { id: '2027-01-20', name: 'Wo', num: '20', status: 'open', confirmedTime: null, waitlistSlots: [] }
-        ];
+        let TODAY_ID = '';
+        let ANCHOR_START_ID = '';
+        let activeDateKey = '';
+        let DAYS = [];
+        const generatedPastMonths = new Set();
+        const generatedFutureMonths = new Set();
+        let midnightTimer = null;
 
-        const generatedPastMonths = new Set(['2026-12', '2026-11']);
-        const generatedFutureMonths = new Set(['2026-12', '2027-01']);
+        function getLocalMidnight(dateObj = new Date()) {
+            return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        }
 
         function formatDayId(y, m, d) {
             return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        function formatMonthKey(y, m) {
+            return `${y}-${String(m + 1).padStart(2, '0')}`;
+        }
+
+        function getDateKey(dateObj = new Date()) {
+            return formatDayId(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        }
+
+        function createCompletedSession(year, month, dayNum) {
+            const dateObj = new Date(year, month, dayNum);
+            const dow = dateObj.getDay();
+            const sampleLocations = ['AquaMotion', 'Kapermolen', 'Sportin Genk'];
+            const samplePrograms = ['Krachttraining', 'Fitness'];
+            const sampleTools = [['Belt'], ['Dumbell Small'], ['HR Sensor'], ['Belt', 'HR Sensor']];
+            const samplePartners = ['1 pers: Alleen (Mezelf)', '2 pers: Mezelf, KJ', '3 pers: Mezelf, KJ, PG'];
+            const sampleTimes = ['09:20', '09:40', '10:00', '10:20', '11:00', '14:00', '15:40'];
+            const seed = year + month * 7 + dayNum * 3;
+            return {
+                id: formatDayId(year, month, dayNum),
+                name: DAY_NAMES_SHORT[dow],
+                num: String(dayNum),
+                status: 'completed',
+                confirmedTime: sampleTimes[seed % sampleTimes.length],
+                waitlistSlots: [],
+                details: {
+                    location: sampleLocations[seed % sampleLocations.length],
+                    program: samplePrograms[seed % samplePrograms.length],
+                    tools: sampleTools[seed % sampleTools.length],
+                    partners: samplePartners[seed % samplePartners.length]
+                }
+            };
+        }
+
+        function createFutureDay(year, month, dayNum) {
+            const dateObj = new Date(year, month, dayNum);
+            const dow = dateObj.getDay();
+            const id = formatDayId(year, month, dayNum);
+            if (dow === 0) {
+                return { id, name: 'Zo', num: String(dayNum), status: 'closed', confirmedTime: null, waitlistSlots: [] };
+            }
+            if ((dayNum + month) % 9 === 0) {
+                return { id, name: DAY_NAMES_SHORT[dow], num: String(dayNum), status: 'waitlist', confirmedTime: null, waitlistSlots: [...TIME_SLOTS] };
+            }
+            const wl = (dayNum % 4 === 0) ? ['09:40', '10:20'] : (dayNum % 5 === 0 ? ['10:40', '11:20', '12:00'] : []);
+            return { id, name: DAY_NAMES_SHORT[dow], num: String(dayNum), status: 'open', confirmedTime: null, waitlistSlots: wl };
+        }
+
+        /* Genereert uitsluitend voltooide sessies (status: 'completed') in eerdere maanden */
+        function prependMonth(year, month) {
+            const key = formatMonthKey(year, month);
+            if (generatedPastMonths.has(key)) return 0;
+            generatedPastMonths.add(key);
+
+            const todayMidnight = getLocalMidnight();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const newDays = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(year, month, d);
+                if (dateObj >= todayMidnight) continue;
+                const dow = dateObj.getDay();
+                /* Enkel realistische trainingsdagen (ma/di/do ritme) */
+                if ((dow === 1 || dow === 2 || dow === 4) && (d % 4 === 1 || d % 4 === 2 || d % 5 === 0)) {
+                    const id = formatDayId(year, month, d);
+                    if (!DAYS.some(existing => existing.id === id)) {
+                        newDays.push(createCompletedSession(year, month, d));
+                    }
+                }
+            }
+            if (newDays.length > 0) {
+                DAYS.unshift(...newDays);
+                DAYS.sort((a, b) => a.id.localeCompare(b.id));
+            }
+            return newDays.length;
+        }
+
+        function appendMonth(year, month) {
+            const key = formatMonthKey(year, month);
+            if (generatedFutureMonths.has(key)) return 0;
+            generatedFutureMonths.add(key);
+
+            const todayMidnight = getLocalMidnight();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const newDays = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(year, month, d);
+                if (dateObj < todayMidnight) continue;
+                const id = formatDayId(year, month, d);
+                if (DAYS.some(existing => existing.id === id)) continue;
+                newDays.push(createFutureDay(year, month, d));
+            }
+            if (newDays.length > 0) {
+                DAYS.push(...newDays);
+                DAYS.sort((a, b) => a.id.localeCompare(b.id));
+            }
+            return newDays.length;
+        }
+
+        /* Bouwt de volledige initiële tijdlijn dynamisch rond de werkelijke dag van vandaag */
+        function initializeTimelineForToday() {
+            const today = getLocalMidnight();
+            activeDateKey = getDateKey(today);
+            TODAY_ID = activeDateKey;
+
+            DAYS = [];
+            generatedPastMonths.clear();
+            generatedFutureMonths.clear();
+
+            const prevMonthDate = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+            const nextMonthDate = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+
+            /* Vorige maand (enkel voltooide sessies) */
+            prependMonth(prevMonthDate.getFullYear(), prevMonthDate.getMonth());
+
+            /* Huidige maand: verleden = enkel voltooide sessies, vanaf vandaag = open/wachtlijst/gesloten */
+            const curYear = today.getFullYear();
+            const curMonth = today.getMonth();
+            const curKey = formatMonthKey(curYear, curMonth);
+            generatedPastMonths.add(curKey);
+            generatedFutureMonths.add(curKey);
+
+            const daysInCurMonth = new Date(curYear, curMonth + 1, 0).getDate();
+            let lastCompletedBeforeToday = null;
+
+            for (let d = 1; d <= daysInCurMonth; d++) {
+                const dateObj = new Date(curYear, curMonth, d);
+                const dow = dateObj.getDay();
+                if (dateObj < today) {
+                    if ((dow === 1 || dow === 2 || dow === 4) && (d % 4 === 1 || d % 4 === 2 || d % 5 === 0)) {
+                        const item = createCompletedSession(curYear, curMonth, d);
+                        DAYS.push(item);
+                        lastCompletedBeforeToday = item.id;
+                    }
+                } else {
+                    DAYS.push(createFutureDay(curYear, curMonth, d));
+                }
+            }
+
+            /* Zorg ervoor dat er altijd minstens één recente voltooide sessie vlak voor de NU-lijn staat */
+            if (!lastCompletedBeforeToday) {
+                const recent = [...DAYS].filter(d => d.id < TODAY_ID && d.status === 'completed').pop();
+                if (recent) {
+                    lastCompletedBeforeToday = recent.id;
+                } else {
+                    const fallbackDate = new Date(curYear, curMonth, today.getDate() - 3);
+                    const fallbackItem = createCompletedSession(fallbackDate.getFullYear(), fallbackDate.getMonth(), fallbackDate.getDate());
+                    DAYS.push(fallbackItem);
+                    lastCompletedBeforeToday = fallbackItem.id;
+                }
+            }
+
+            /* Volgende maand (toekomst) */
+            appendMonth(nextMonthDate.getFullYear(), nextMonthDate.getMonth());
+
+            DAYS.sort((a, b) => a.id.localeCompare(b.id));
+            ANCHOR_START_ID = lastCompletedBeforeToday || TODAY_ID;
+        }
+
+        /* Controleert of er een nieuwe dag is aangebroken (middernacht of bij hervatten van de app) */
+        function checkDateRollover(showNotice = true) {
+            const realTodayKey = getDateKey(new Date());
+            if (realTodayKey !== activeDateKey) {
+                initializeTimelineForToday();
+                state.selectedDayId = null;
+                state.selectedTime = null;
+                state.selectedWaitlistTimes = [];
+                state.pendingRemoveWaitlistTimes = [];
+                state.isEditingConfirmed = false;
+                state.lastConfirmedBooking = null;
+                state.lastWaitlistAction = null;
+                renderAll();
+                requestAnimationFrame(() => {
+                    scrollToDay(ANCHOR_START_ID, 'start');
+                    updateMonthLabelFromScroll();
+                    updateTodayJumpPill();
+                    updateConfirmedTabPointer();
+                });
+                if (showNotice) showToast('Nieuwe dag: tijdlijn bijgewerkt naar vandaag');
+            }
+        }
+
+        function scheduleMidnightCheck() {
+            if (midnightTimer) clearTimeout(midnightTimer);
+            const now = new Date();
+            const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+            const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+            midnightTimer = setTimeout(() => {
+                checkDateRollover(true);
+                scheduleMidnightCheck();
+            }, msUntilMidnight);
+        }
+
+        function formatMonthTitle(dayId) { const [y, m] = dayId.split('-').map(Number); return `${MONTH_NAMES[m - 1]} ${y}`; }
+
+        function getCurrentVisibleYearMonth() {
+            const strip = document.getElementById('date-strip');
+            const now = new Date();
+            if (!strip) return { year: now.getFullYear(), month: now.getMonth() };
+            const stripLeft = strip.getBoundingClientRect().left;
+            for (const btn of strip.querySelectorAll('[data-day-id]')) {
+                if (btn.getBoundingClientRect().right > stripLeft + 10) {
+                    const [y, m] = btn.dataset.dayId.split('-').map(Number);
+                    return { year: y, month: m - 1 };
+                }
+            }
+            return { year: now.getFullYear(), month: now.getMonth() };
         }
 
         function formatMonthKey(y, m) {
@@ -872,7 +1040,19 @@
         function renderAll() { renderSettings(); renderDays(); renderTimes(); renderFooter(); }
 
         window.onload = function () {
+            initializeTimelineForToday();
             renderAll();
+            scheduleMidnightCheck();
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    checkDateRollover(true);
+                    scheduleMidnightCheck();
+                }
+            });
+            window.addEventListener('focus', () => {
+                checkDateRollover(true);
+                scheduleMidnightCheck();
+            });
             const strip = document.getElementById('date-strip');
             if (strip) {
                 strip.addEventListener('scroll', () => {
