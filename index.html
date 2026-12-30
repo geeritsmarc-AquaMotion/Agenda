@@ -73,14 +73,30 @@
         .day-pill.is-completed { border: 1.5px solid #CBD5E1; background: repeating-linear-gradient(-45deg, #FFFFFF, #FFFFFF 5px, #F1F5F9 5px, #F1F5F9 10px); }
         .day-pill.is-completed .day-name, .day-pill.is-completed .day-num { color: #94A3B8; }
         .day-pill.is-completed .day-sub { color: #94A3B8; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
-        /* Zwarte 2.5px dashed wachtlijst dag-tegels */
+        /* Wachtlijst dag-tegels: standaard zwart dashed, dag/nummer grijs, label zwart & vet */
         .day-pill.is-waitlist { border: 2.5px dashed #0F172A; background-color: #F8FAFC; }
-        .day-pill.is-waitlist.is-selected { border: 2.5px dashed #0F172A; background-color: #F1F5F9; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14); }
         .day-pill.is-waitlist .day-name, .day-pill.is-waitlist .day-num { color: #94A3B8; }
         .day-pill.is-waitlist .day-sub { color: #0F172A; font-size: 9.5px; font-weight: 700; letter-spacing: -0.02em; }
-        .day-pill.is-waitlist-enrolled { border: 2.5px dashed var(--orange); background-color: #FFF7F5; }
-        .day-pill.is-waitlist-enrolled.is-selected { border: 2.5px dashed var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
-        .day-pill.is-waitlist-enrolled .day-sub { color: var(--orange); font-size: 9.5px; font-weight: 800; letter-spacing: 0; margin-top: 2px; }
+        /* Wachtlijst dag-tegels: geselecteerd (blauw) */
+        .day-pill.is-waitlist.is-selected { border: 2.5px dashed #0284C7; background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
+        .day-pill.is-waitlist.is-selected .day-name, .day-pill.is-waitlist.is-selected .day-num, .day-pill.is-waitlist.is-selected .day-sub { color: #0284C7; }
+        /* Wachtlijst dag-tegels: bevestigd / actief (oranje-rood) */
+        .day-pill.is-waitlist.is-confirmed,
+        .day-pill.is-waitlist.is-enrolled,
+        .day-pill.is-waitlist-enrolled { border: 2.5px dashed #E0593D; background-color: #FFF7F5; box-shadow: 0 0 0 3px rgba(224, 89, 61, 0.16); }
+        .day-pill.is-waitlist.is-confirmed .day-name,
+        .day-pill.is-waitlist.is-confirmed .day-num,
+        .day-pill.is-waitlist.is-confirmed .day-sub,
+        .day-pill.is-waitlist.is-enrolled .day-name,
+        .day-pill.is-waitlist.is-enrolled .day-num,
+        .day-pill.is-waitlist.is-enrolled .day-sub,
+        .day-pill.is-waitlist-enrolled .day-name,
+        .day-pill.is-waitlist-enrolled .day-num,
+        .day-pill.is-waitlist-enrolled .day-sub { color: #E0593D; font-size: 9.5px; font-weight: 800; letter-spacing: 0; margin-top: 2px; }
+        .day-pill.is-waitlist-enrolled.is-selected { border: 2.5px dashed #0284C7; background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
+        .day-pill.is-waitlist-enrolled.is-selected .day-name,
+        .day-pill.is-waitlist-enrolled.is-selected .day-num,
+        .day-pill.is-waitlist-enrolled.is-selected .day-sub { color: #0284C7; }
         .day-pill.is-confirmed { border: 2px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 10px rgba(224, 89, 61, 0.18); }
         .day-pill.is-confirmed .day-sub { color: var(--orange); font-size: 13px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
         .day-pill.is-confirmed.is-selected { border: 2px solid var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
@@ -97,15 +113,26 @@
         .time-pill { height: 46px; background-color: var(--white); border: 1.5px solid #CBD5E1; border-radius: 9999px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 800; color: var(--navy); transition: border-color 0.12s ease, transform 0.08s ease, box-shadow 0.15s ease, background-color 0.15s ease; line-height: 1.1; }
         .time-pill:active { transform: scale(0.96); }
         .time-pill.is-selected { border: 2px solid var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); }
+        /* Wachtlijst uur-tegels: standaard zwart dashed, uur grijs, label zwart & vet */
         .time-pill.is-waitlist { border: 2.5px dashed #0F172A; background-color: #F8FAFC; color: #94A3B8; }
+        .time-pill.is-waitlist .time-pill-hour { color: #94A3B8; }
         .time-pill.is-waitlist .time-pill-sub { color: #0F172A; font-size: 10.5px; font-weight: 700; letter-spacing: -0.01em; }
+        /* Wachtlijst uur-tegels: geselecteerd (blauw) */
         .time-pill.is-waitlist.is-selected { border: 2.5px dashed #0284C7; background-color: #EBF9FC; color: #0284C7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
+        .time-pill.is-waitlist.is-selected .time-pill-hour,
         .time-pill.is-waitlist.is-selected .time-pill-sub { color: #0284C7; }
+        /* Wachtlijst uur-tegels: bevestigd / actief (oranje-rood) */
         .time-pill.is-waitlist.is-confirmed,
-        .time-pill.is-enrolled { border: 2.5px dashed var(--orange); background-color: #FFF7F5; color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 89, 61, 0.16); }
+        .time-pill.is-waitlist.is-enrolled,
+        .time-pill.is-enrolled { border: 2.5px dashed #E0593D; background-color: #FFF7F5; color: #E0593D; box-shadow: 0 0 0 3px rgba(224, 89, 61, 0.16); }
+        .time-pill.is-waitlist.is-confirmed .time-pill-hour,
         .time-pill.is-waitlist.is-confirmed .time-pill-sub,
-        .time-pill.is-enrolled .time-pill-sub { color: var(--orange); }
+        .time-pill.is-waitlist.is-enrolled .time-pill-hour,
+        .time-pill.is-waitlist.is-enrolled .time-pill-sub,
+        .time-pill.is-enrolled .time-pill-hour,
+        .time-pill.is-enrolled .time-pill-sub { color: #E0593D; }
         .time-pill.is-enrolled.is-pending-remove { border: 2.5px dashed var(--slate-400); background-color: #F8FAFC; color: var(--navy); box-shadow: none; }
+        .time-pill.is-enrolled.is-pending-remove .time-pill-hour { color: var(--navy); }
         .time-pill.is-enrolled.is-pending-remove .time-pill-sub { color: var(--slate-500); }
         .time-pill.is-confirmed { border: 1.5px solid var(--orange); background-color: #FFF7F5; box-shadow: 0 2px 8px rgba(224, 89, 61, 0.14); color: var(--orange); }
         .time-pill.is-confirmed.is-selected { border: 2px solid var(--azure); background-color: #EBF9FC; box-shadow: 0 0 0 3px rgba(61, 196, 224, 0.22); color: var(--orange); }
@@ -842,7 +869,7 @@
                 else if (isWl && !isEditing) { classes.push('is-waitlist'); if (isSelectedWl) classes.push('is-selected'); sub = 'wachtlijst'; }
                 else if (isConfirmedSlot) { classes.push('is-confirmed'); if (state.selectedTime === slot) classes.push('is-selected'); sub = 'huidig'; }
                 else if (isSelectedOpen) { classes.push('is-selected'); }
-                return `<button type="button" class="${classes.join(' ')}" onclick="selectTime('${slot}')"><span>${slot}</span>${sub ? `<span class="time-pill-sub">${sub}</span>` : ''}</button>`;
+                return `<button type="button" class="${classes.join(' ')}" onclick="selectTime('${slot}')"><span class="time-pill-hour">${slot}</span>${sub ? `<span class="time-pill-sub">${sub}</span>` : ''}</button>`;
             }).join('');
         }
 
